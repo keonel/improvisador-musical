@@ -100,29 +100,7 @@ nav a:hover{color:var(--tx);background:var(--s2)}
 .captura figcaption{position:relative;z-index:1;margin-top:12px;font-size:14px;color:var(--tx3)}
 @keyframes subir{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 
-/* Progreso */
 .tarjeta{background:var(--s1);border:1px solid var(--borde);border-radius:16px;padding:clamp(18px,2.4vw,24px)}
-#progreso{margin-top:22px;animation:subir .4s ease both}
-.prog-cab{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}
-.prog-cab strong{font-size:17px}
-.pct{font-family:Bahnschrift,"Barlow",sans-serif;font-size:28px;font-weight:600;color:var(--ac);font-variant-numeric:tabular-nums}
-.barra{height:12px;border-radius:99px;background:var(--pista);overflow:hidden;position:relative}
-.barra i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--ac-p),var(--ac),var(--ac-h));transition:width .35s ease}
-.barra.activa i{background-size:200% 100%;animation:brillo 1.6s linear infinite;background-image:linear-gradient(90deg,var(--ac-p),var(--ac),var(--ac-h),var(--ac),var(--ac-p))}
-.barra.ok i{background:var(--ok)}
-.barra.mal i{background:var(--error)}
-@keyframes brillo{from{background-position:200% 0}to{background-position:0 0}}
-.cifras{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:10px;font-size:14px;color:var(--tx2);font-variant-numeric:tabular-nums}
-.partes{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.partes li{background:var(--s2);border:1px solid var(--borde);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--tx2);display:flex;flex-direction:column;gap:2px;transition:border-color .2s,background .2s}
-.partes li b{color:var(--tx);font-weight:600;font-size:13px}
-.partes li.bajando{border-color:var(--ac)}
-.partes li.lista{border-color:color-mix(in srgb,var(--ok) 55%,var(--borde))}
-.partes li.lista span{color:var(--ok)}
-.partes li.esperando span{color:var(--aviso)}
-.partes li.fallo{border-color:var(--error)}.partes li.fallo span{color:var(--error)}
-.acciones{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-#pMsg:empty{display:none}
 
 /* Secciones */
 .alt{background:var(--cab);border-block:1px solid var(--borde)}
@@ -138,13 +116,6 @@ nav a:hover{color:var(--tx);background:var(--s2)}
 @media (max-width:860px){.cab-sec{grid-template-columns:minmax(0,1fr)}}
 .cab-sec p{margin:0}
 
-.pasos{list-style:none;margin:0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));counter-reset:paso}
-.paso{counter-increment:paso;position:relative;padding-top:64px}
-.paso::before{content:counter(paso);position:absolute;top:20px;left:clamp(18px,2.4vw,24px);width:34px;height:34px;border-radius:50%;background:var(--ac);color:var(--sobre-ac);font:700 17px/34px Bahnschrift,"Barlow",sans-serif;text-align:center}
-.paso p{color:var(--tx2);font-size:15px;margin:0}
-.paso p+p{margin-top:8px}
-#pasos.destacar .paso{border-color:color-mix(in srgb,var(--ac) 60%,var(--borde));animation:subir .5s ease both}
-#pasos.destacar .paso:nth-child(2){animation-delay:.08s}#pasos.destacar .paso:nth-child(3){animation-delay:.16s}#pasos.destacar .paso:nth-child(4){animation-delay:.24s}
 .esquema{margin-top:14px;background:#1259a8;border-radius:8px;padding:12px;color:#fff;font-size:13px;line-height:1.35}
 .esquema b{display:block;font-size:15px;margin-bottom:6px}
 .esquema .enlace{text-decoration:underline;display:inline-block;padding:2px 4px;border-radius:4px;outline:2px solid var(--ac-h);outline-offset:1px}
@@ -205,8 +176,6 @@ footer .band{padding-block:28px}
 /* Descargas por sistema */
 .sistemas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
 .sistema{display:flex;flex-direction:column;gap:14px;position:relative}
-.sistema.tuyo{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac),0 20px 50px -25px rgba(34,211,238,.45)}
-.sistema.tuyo::after{content:"Tu computador";position:absolute;top:-12px;right:18px;background:var(--ac);color:var(--sobre-ac);font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px}
 .sis-cab{display:flex;gap:14px;align-items:center}
 .sis-cab .ico{width:48px;height:48px;border-radius:12px;background:color-mix(in srgb,var(--ac) 14%,var(--s1));color:var(--ac);display:grid;place-items:center;flex:none}
 .sis-cab h3{font-size:24px;margin:0}
@@ -231,6 +200,116 @@ footer .band{padding-block:28px}
   .stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:calc(14px + 7.4em);text-align:start}
   .stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.4em;color:var(--tx3);font-weight:600;font-size:13px}
 }
+/* ===== Mejoras de la propuesta (solo variables de color ya existentes) ===== */
+[hidden]{display:none!important}
+.salto{position:absolute;left:16px;top:-80px;z-index:20;background:var(--s2);color:var(--tx);padding:12px 16px;border-radius:0 0 10px 10px}
+.salto:focus{top:0}
+main:focus{outline:none}
+summary:focus-visible{outline-offset:-3px;border-radius:12px}
+
+/* Cabecera: el botón es secundario, la sección activa se subraya y hay menú en pantallas chicas */
+.btn-sup{background:transparent;border-color:var(--ac);color:var(--ac)}
+nav a[aria-current]{color:var(--tx);box-shadow:inset 0 -2px 0 var(--ac);border-radius:0}
+.solo-menu{display:none}
+@media (min-width:861px){#bMenu{display:none}}
+@media (max-width:860px){
+  .barra-sup{gap:10px}
+  nav.abierto{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;margin:0;background:var(--cab);border-bottom:1px solid var(--borde);padding:8px max(5vw,16px) 14px}
+  nav.abierto a{padding:12px;min-height:44px}
+}
+@media (max-width:480px){.btn-sup{display:none}.solo-menu{display:block}#bMenu{margin-left:auto}}
+
+/* Demo de audio */
+.demo{margin-bottom:16px;background:var(--s1);border:1px solid var(--borde);border-radius:14px;padding:14px 16px}
+.demo h2{font-size:17px;line-height:1.3;margin:0}
+.demo p{margin:2px 0 0}
+.demo audio{width:100%;margin-top:10px}
+.demo-ctl{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;margin-top:10px}
+.demo-play{width:44px;height:44px;border-radius:50%;border:1px solid var(--ac);background:transparent;color:var(--ac);display:grid;place-items:center;cursor:pointer;padding:0}
+.demo-play:hover{background:var(--s3);color:var(--ac-h)}
+.demo-play .pausa,.demo-play.sonando .play{display:none}
+.demo-play.sonando .pausa{display:block}
+.demo-ctl output{font-size:14px;color:var(--tx2);font-variant-numeric:tabular-nums}
+.demo-ctl input{-webkit-appearance:none;appearance:none;width:100%;height:24px;margin:0;background:transparent;cursor:pointer}
+.demo-ctl input::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:linear-gradient(90deg,var(--ac) var(--p,0%),var(--pista) var(--p,0%))}
+.demo-ctl input::-moz-range-track{height:6px;border-radius:99px;background:linear-gradient(90deg,var(--ac) var(--p,0%),var(--pista) var(--p,0%))}
+.demo-ctl input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-5px;border-radius:50%;background:var(--ac)}
+.demo-ctl input::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:var(--ac)}
+
+/* Pestañas Mac / Windows. Sin JavaScript se ven las dos tarjetas, como antes. */
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tabs button{flex:0 1 auto;min-height:48px;padding:6px 20px;border:1px solid var(--borde);border-radius:10px;background:var(--s1);color:var(--tx2);font:600 17px/1.25 Bahnschrift,"Barlow","Segoe UI",sans-serif;cursor:pointer}
+.tabs button:hover{background:var(--s3);color:var(--tx)}
+.tabs button[aria-selected="true"]{background:var(--s2);border-color:var(--ac);color:var(--tx);box-shadow:inset 0 -3px 0 var(--ac)}
+.tabs small{display:block;font:500 13px/1.3 "Segoe UI",system-ui,sans-serif;color:var(--ac)}
+.sis-izq,.sis-der{display:flex;flex-direction:column;gap:14px}
+.sis-der .chico,.sis-izq .chico{margin:0}
+.en-tabs{display:block}
+.en-tabs .sistema{scroll-margin-top:80px}
+@media (min-width:861px){.en-tabs .sistema{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:start}}
+@media (max-width:600px){.tabs button{flex:1 1 0;padding-inline:10px}}
+.pasos-sis li::before{content:counter(ps) / ""}
+
+/* Ficha técnica y SHA-256 */
+.ficha{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--borde);border-radius:12px;overflow:hidden}
+.ficha div{padding:10px 14px;border-top:1px solid var(--borde)}
+.ficha div:nth-child(-n+2){border-top:0}
+.ficha div:nth-child(even){border-left:1px solid var(--borde)}
+.ficha dt{font-size:13px;color:var(--tx3)}
+.ficha dd{margin:0;font-size:15px;color:var(--tx);font-weight:600;font-variant-numeric:tabular-nums}
+.sha summary{cursor:pointer;min-height:44px;display:list-item;padding:10px 0;color:var(--tx2);font-size:15px}
+.sha summary::marker{color:var(--ac)}
+.sha code{display:block;padding:10px 12px;line-height:1.5}
+.sha .btn{margin:10px 0 12px}
+.sha .chico code{margin-top:6px}
+
+/* Capturas ampliables */
+.ampliar{display:block;position:relative;color:inherit;cursor:zoom-in}
+.ampliar span{position:absolute;right:6px;top:6px;background:var(--cab);color:var(--tx);border:1px solid var(--borde);border-radius:8px;padding:1px 10px;font-size:13px;font-weight:600}
+.ampliar:hover span{border-color:var(--ac)}
+.ampliar:focus-visible{outline-offset:-3px;border-radius:14px}
+.visor{width:min(1240px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--borde);border-radius:14px;background:var(--s1);color:var(--tx);overflow:hidden}
+.visor[open]{display:flex;flex-direction:column}
+.visor::backdrop{background:rgba(10,15,28,.88)}
+.visor-cab{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--borde)}
+.visor-cab p{margin:0;flex:1 1 260px;font-size:14px;color:var(--tx2)}
+.visor-cab .btn{padding:0 14px}
+.visor-cab .btn[aria-pressed="true"]{border-color:var(--ac);color:var(--ac)}
+@media (max-width:480px){.visor-cab .btn{flex:1 1 40%}}
+.visor-img{overflow:auto;flex:1 1 auto;min-height:0;display:flex}
+.visor-img:focus-visible{outline-offset:-3px}
+.visor-img img{margin:auto;max-height:calc(100dvh - 120px);width:auto}
+.visor.real .visor-img img{flex:none;max-width:none;max-height:none}
+html:has(.visor[open]){overflow:hidden}
+
+/* Secciones técnicas desplegables: reutilizan el estilo de Preguntas */
+.tecnico{max-width:none;margin-top:32px}
+.tecnico h3{font-size:20px;margin:0}
+.tecnico h3 small{display:block;margin-top:4px;font:400 15px/1.5 "Segoe UI",system-ui,sans-serif;color:var(--tx2)}
+.tecnico .dos{margin-top:4px}
+.tecnico .lista-ico{align-content:start}
+
+/* Requisitos: 5 en fila, 3+2 en tablet y una lista compacta en el celular */
+.req{grid-template-columns:repeat(6,minmax(0,1fr))}
+.req .tarjeta{grid-column:span 2}
+.req .tarjeta:nth-child(n+4){grid-column:span 3}
+@media (min-width:1100px){.req{grid-template-columns:repeat(5,minmax(0,1fr))}.req .tarjeta:nth-child(n){grid-column:auto}}
+@media (max-width:600px){
+  .req{grid-template-columns:minmax(0,1fr);gap:10px}
+  .req .tarjeta:nth-child(n){grid-column:auto;display:grid;grid-template-columns:26px minmax(0,1fr);gap:2px 14px;padding:14px 16px}
+  .req .tarjeta svg{grid-row:span 2;margin:2px 0 0}
+}
+
+/* Pie */
+.pie{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;font-size:15px;color:var(--tx2)}
+.pie h2{font-size:17px;line-height:1.3;margin:0 0 8px;color:var(--tx)}
+.pie p{margin:0 0 8px;overflow-wrap:break-word}
+.pie summary{cursor:pointer;min-height:44px;padding:10px 0}
+.pie summary::marker{color:var(--ac)}
+.pie ul{margin:0 0 8px;padding-left:18px}
+.pie-fin{margin-top:24px;padding-top:18px;border-top:1px solid var(--borde)}
+@media (max-width:700px){.pie{grid-template-columns:minmax(0,1fr)}}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -238,24 +317,26 @@ footer .band{padding-block:28px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 
+<a class="salto" href="#contenido">Saltar al contenido</a>
 <header>
   <div class="barra-sup">
     <a class="marca" href="#inicio" aria-label="Improvisador musical, ir al inicio">
       <span class="ondas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
       Improvisador musical
     </a>
-    <nav aria-label="Secciones">
+    <button class="btn" id="bMenu" type="button" aria-expanded="false" aria-controls="menu" hidden>Menú</button>
+    <nav id="menu" aria-label="Secciones">
       <a href="#que-hace">Qué hace</a>
-      <a href="#descargas">Descargar</a>
+      <a class="solo-menu" href="#descargas">Descargar</a>
       <a href="#requisitos">Requisitos</a>
       <a href="#primeros-pasos">Primeros pasos</a>
       <a href="#preguntas">Preguntas</a>
     </nav>
-    <a class="btn ac btn-sup" href="#descargas" id="irInstalar">Descargar</a>
+    <a class="btn btn-sup" href="#descargas">Descargar</a>
   </div>
 </header>
 
-<main>
+<main id="contenido" tabindex="-1">
 <section class="band heroe" id="inicio">
   <div class="in">
     <div>
@@ -283,10 +364,26 @@ footer .band{padding-block:28px}
       </div>
     </div>
 
+    <div>
+    <!-- DEMO: para cambiarla, reemplaza docs/audio/demo.mp3 y el texto que dice qué se oye. -->
+    <div class="demo" id="demo" role="group" aria-labelledby="demoT">
+      <h2 id="demoT">Escucha cómo responde</h2>
+      <p class="chico">Un saxo grabado hace de músico y el programa le contesta con viola, percusión y voz. Primero por turnos, en el estilo Conversación; desde 0:28 suenan a la vez, en EN VIVO.</p>
+      <audio id="demoAudio" controls preload="none" src="audio/demo.mp3"></audio>
+      <div class="demo-ctl" id="demoCtl" hidden>
+        <button class="demo-play" id="demoPlay" type="button" aria-label="Reproducir la demo">
+          <svg class="play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="pausa" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+        </button>
+        <input id="demoBarra" type="range" min="0" max="1" step="any" value="0" aria-label="Posición en la demo">
+        <output id="demoTiempo">0:00 / 0:00</output>
+      </div>
+    </div>
     <figure class="captura" style="margin:0">
-      <div class="marco"><img src="img/panel-tocando.webp" width="1182" height="897" alt="Panel del Improvisador musical mientras responde: estado «Respondiendo», medidores de entrada y salida, actividad de los últimos 12 segundos con los instrumentos que contestan, estilos de respuesta y ajustes rápidos."></div>
+      <div class="marco"><a class="ampliar" href="img/panel-tocando.webp"><img src="img/panel-tocando.webp" width="1180" height="895" alt="Panel del Improvisador musical mientras responde: estado «Respondiendo», medidores de entrada y salida, botón EN VIVO encendido, actividad de los últimos 12 segundos con los instrumentos que contestan, siete estilos de respuesta y ajustes rápidos."><span aria-hidden="true">Ampliar</span></a></div>
       <figcaption>El panel mientras toca: tus ataques arriba y, debajo, qué instrumento de la base te responde.</figcaption>
     </figure>
+    </div>
   </div>
 </section>
 
@@ -306,11 +403,11 @@ footer .band{padding-block:28px}
     </div>
     <div class="galeria">
       <figure>
-        <div class="marco"><img src="img/lanzador-pruebas.webp" width="1082" height="612" loading="lazy" alt="Lanzador del Improvisador musical: lista de requisitos aprobados a la izquierda y pruebas de audio con selección de entrada y salida a la derecha."></div>
+        <div class="marco"><a class="ampliar" href="img/lanzador-pruebas.webp"><img src="img/lanzador-pruebas.webp" width="1082" height="612" loading="lazy" alt="Lanzador del Improvisador musical: lista de requisitos aprobados a la izquierda y pruebas de audio con selección de entrada y salida a la derecha."><span aria-hidden="true">Ampliar</span></a></div>
         <figcaption>El lanzador: requisitos a la izquierda y pruebas de audio a la derecha. El botón «Iniciar proyecto» se activa cuando todo está en orden.</figcaption>
       </figure>
       <figure>
-        <div class="marco"><img src="img/panel-ajustes.webp" width="602" height="797" loading="lazy" alt="Ventana «Más ajustes» con opciones de respuesta: parecido o contraste, cuándo contesta, sonidos a la vez, amplitud estéreo y umbral de silencio."></div>
+        <div class="marco"><a class="ampliar" href="img/panel-ajustes.webp"><img src="img/panel-ajustes.webp" width="600" height="795" loading="lazy" alt="Ventana «Más ajustes» con opciones de respuesta: parecido o contraste, cuándo contesta, sonidos a la vez, en vivo, amplitud estéreo, volúmenes y umbral de silencio."><span aria-hidden="true">Ampliar</span></a></div>
         <figcaption>«Más ajustes»: cómo contesta, cuánto escucha, notas y tempo.</figcaption>
       </figure>
     </div>
@@ -323,18 +420,37 @@ footer .band{padding-block:28px}
       <h2>Descarga e instala</h2>
       <p class="sub">Elige tu computador. El archivo trae el programa y las grabaciones; al abrirlo, el instalador completa por internet solo lo que falte. Deja el computador conectado a wifi mientras tanto.</p>
     </div>
-    <div class="sistemas">
-      <article class="tarjeta sistema" id="sMac">
+    <div class="tabs" id="tabs" role="tablist" aria-label="Elige tu computador" hidden>
+      <button type="button" role="tab" id="tabMac" data-panel="mac" aria-controls="mac">Mac</button>
+      <button type="button" role="tab" id="tabWin" data-panel="windows" aria-controls="windows">Windows</button>
+    </div>
+    <div class="sistemas" id="sistemas">
+      <section class="tarjeta sistema" id="mac" aria-label="Mac">
+          <div class="sis-izq">
         <div class="sis-cab">
           <span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M1 19h22"/></svg></span>
           <div><h3>Mac</h3><p class="chico">Chip Apple o Intel · macOS 11 o más nuevo</p></div>
         </div>
-        <a class="btn ac grande" href="https://github.com/keonel/improvisador-musical/releases/latest/download/Improvisador-musical-Mac.dmg" id="dMac"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Descargar para Mac</a>
-        <ol class="pasos-sis">
+        <a class="btn ac grande" href="https://github.com/keonel/improvisador-musical/releases/download/v1.0.0/Improvisador-musical-Mac.dmg" data-peso="151 MB"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Descargar para Mac</a>
+          <dl class="ficha">
+            <div><dt>Versión</dt><dd>1.0.0</dd></div>
+            <div><dt>Compilado</dt><dd><time datetime="2026-12-24">24-12-2026</time></dd></div>
+            <div><dt>Tamaño</dt><dd title="151.001.325 bytes">151 MB</dd></div>
+            <div><dt>Necesita</dt><dd>macOS 11 o más nuevo</dd></div>
+          </dl>
+          <details class="sha">
+            <summary>SHA-256 para comprobar el archivo</summary>
+            <code id="shaMac">5565fd0810c98a46a7cf98308dfbd7a7e70923495173b1468e55d5ee4221916d</code>
+            <button class="btn" type="button" data-copia="shaMac" hidden>Copiar SHA-256</button>
+            <p class="chico">Compáralo con el resultado de este comando en Terminal: <code>shasum -a 256 ~/Downloads/Improvisador-musical-Mac.dmg</code></p>
+          </details>
+          </div>
+          <div class="sis-der">
+        <ol class="pasos-sis" role="list">
           <li><strong>Abre el archivo descargado</strong> «Improvisador-musical-Mac.dmg». Está en tu carpeta Descargas.</li>
           <li><strong>Haz doble clic en «Instalar Improvisador musical».</strong> La primera vez, el Mac dirá que no puede comprobar la app: pulsa <strong>Listo</strong>.</li>
-          <li><strong>Abre Ajustes del Sistema › Privacidad y seguridad</strong>, baja hasta el aviso sobre «Instalar Improvisador musical» y pulsa <strong>Abrir igualmente</strong>. Confirma con tu contraseña o Touch ID.</li>
-          <li><strong>Sigue el asistente.</strong> Si falta Python o Max, te pedirá la contraseña del Mac para instalarlos. Al final pulsa «Abrir el Improvisador».</li>
+          <li><strong>Abre Configuración del Sistema › Privacidad y seguridad</strong> (en algunos Mac se llama Ajustes del Sistema), baja hasta el aviso sobre «Instalar Improvisador musical» y pulsa <strong>Abrir igualmente</strong>. Confirma con tu contraseña o Touch ID.</li>
+          <li><strong>Sigue el asistente.</strong> Si falta Python, te pedirá la contraseña del Mac para instalarlo. Al final pulsa «Abrir el Improvisador» y, cuando macOS pregunte por el micrófono, responde <strong>Permitir</strong>.</li>
         </ol>
         <div class="esquema mac" aria-hidden="true">
           <b>Privacidad y seguridad</b>
@@ -342,15 +458,31 @@ footer .band{padding-block:28px}
           <div class="fila"><span class="marca-ac">Abrir igualmente</span></div>
         </div>
         <p class="chico">En macOS 14 o anterior también sirve: clic derecho (o Control + clic) sobre «Instalar Improvisador musical» › Abrir › Abrir.</p>
-      </article>
+          </div>
+      </section>
 
-      <article class="tarjeta sistema" id="sWin">
+      <section class="tarjeta sistema" id="windows" aria-label="Windows">
+          <div class="sis-izq">
         <div class="sis-cab">
           <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10 4.5v7H3zM11 4.4 21 3v8.5H11zM3 12.5h7v7l-7-1zM11 12.5h10V21l-10-1.4z"/></svg></span>
           <div><h3>Windows</h3><p class="chico">Windows 10 y 11 de 64 bits</p></div>
         </div>
-        <a class="btn ac grande" href="https://github.com/keonel/improvisador-musical/releases/latest/download/Instalar-Improvisador-musical.exe" id="dWin"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Descargar para Windows</a>
-        <ol class="pasos-sis">
+        <a class="btn ac grande" href="https://github.com/keonel/improvisador-musical/releases/download/v1.0.0/Instalar-Improvisador-musical.exe" data-peso="167 MB"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Descargar para Windows</a>
+          <dl class="ficha">
+            <div><dt>Versión</dt><dd>1.0.0</dd></div>
+            <div><dt>Compilado</dt><dd><time datetime="2026-12-24">24-12-2026</time></dd></div>
+            <div><dt>Tamaño</dt><dd title="167.217.331 bytes">167 MB</dd></div>
+            <div><dt>Necesita</dt><dd>Windows 10 u 11</dd></div>
+          </dl>
+          <details class="sha">
+            <summary>SHA-256 para comprobar el archivo</summary>
+            <code id="shaWin">060139bab52cacef88b7fae91fbad99d45f51ff3bac751ffcaa05d32262b2f7a</code>
+            <button class="btn" type="button" data-copia="shaWin" hidden>Copiar SHA-256</button>
+            <p class="chico">Compáralo con el resultado de este comando en PowerShell: <code>Get-FileHash "$HOME\Downloads\Instalar-Improvisador-musical.exe"</code></p>
+          </details>
+          </div>
+          <div class="sis-der">
+        <ol class="pasos-sis" role="list">
           <li><strong>Abre el archivo descargado</strong> «Instalar-Improvisador-musical.exe». Si el navegador avisa que no se descarga con frecuencia, elige <strong>Conservar</strong>.</li>
           <li><strong>Si aparece «Windows protegió su PC»</strong>, pulsa <strong>Más información</strong> y luego <strong>Ejecutar de todas formas</strong>.</li>
           <li><strong>Sigue el asistente.</strong> Instala sin permisos de administrador y descarga lo que falte. Al final pulsa «Abrir el Improvisador».</li>
@@ -362,28 +494,30 @@ footer .band{padding-block:28px}
           <div class="fila"><span class="marca-ac">Ejecutar de todas formas</span><span>No ejecutar</span></div>
         </div>
         <p class="chico">Solo si falta Max, su instalador oficial pedirá permiso de administrador.</p>
-      </article>
+          </div>
+      </section>
     </div>
     <p class="chico" style="margin-top:18px">Los avisos de seguridad aparecen porque el programa es gratuito y no tiene una firma comercial de Apple o Microsoft. Aparecen solo la primera vez.</p>
 
-    <h3 style="margin-top:56px;font-size:24px">Qué hace el instalador por internet</h3>
-    <p class="sub">Solo descarga lo que tu computador no tenga, siempre desde el sitio oficial de cada proyecto.</p>
-    <div class="tabla" style="margin-top:18px">
+    <div class="faq tecnico"><details id="por-internet">
+      <summary><h3>Qué hace el instalador por internet <small>Descarga solo lo que tu computador no tenga (Python, sus paquetes, Max y, en Mac, FluCoMa), siempre desde el sitio oficial de cada proyecto.</small></h3></summary>
+    <div class="r"><div class="tabla">
       <table class="stack">
         <thead><tr><th>Componente</th><th>Desde dónde</th><th>Cuándo</th><th>Tamaño aprox.</th></tr></thead>
         <tbody>
-          <tr><td>Python 3.12</td><td>python.org</td><td>Solo si no tienes Python 3.10 o más nuevo, de 64 bits y con tkinter</td><td>27 MB</td></tr>
+          <tr><td>Python 3.12</td><td>python.org</td><td>Solo si no tienes Python 3.10 o más nuevo, de 64 bits y con tkinter</td><td>27 MB en Windows, 46 MB en Mac</td></tr>
           <tr><td>Paquetes de Python (numpy, sounddevice, soundfile)</td><td>PyPI (pypi.org)</td><td>Solo los que falten</td><td>20 MB</td></tr>
-          <tr><td>Max 9</td><td>cycling74.com, instalador oficial de Cycling '74</td><td>Solo si no tienes Max 8 o más nuevo</td><td>600 MB</td></tr>
-          <tr><td>FluCoMa (análisis de timbre)</td><td>Windows: incluido en el instalador. Mac: versión oficial desde github.com/flucoma</td><td>Si falta en Max</td><td>—</td></tr>
-          <tr><td>Base de sonidos (730 fragmentos de 35 grabaciones)</td><td>Incluidas en el instalador, comprimidas sin pérdida</td><td>Siempre: se restauran al instalar</td><td>—</td></tr>
+          <tr><td>Max 9</td><td>cycling74.com, instalador oficial de Cycling '74</td><td>Solo si no tienes Max 8 o más nuevo</td><td>608 MB en Windows, 1,1 GB en Mac</td></tr>
+          <tr><td>FluCoMa (análisis de timbre)</td><td>Windows: incluido en el instalador. Mac: versión oficial desde github.com/flucoma</td><td>Si falta en Max</td><td>Incluido en Windows, 91 MB en Mac</td></tr>
+          <tr><td>Base de sonidos (730 fragmentos de 35 grabaciones)</td><td>Incluida en el instalador, comprimida sin pérdida</td><td>Siempre: se restaura al instalar</td><td>Incluida</td></tr>
         </tbody>
       </table>
-    </div>
+    </div></div>
+    </details></div>
     <div class="dos">
       <div class="aviso info">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-        <div><p><strong>Cuánto tarda.</strong> Con una conexión de unos 20 Mbps, la descarga desde esta página toma un par de minutos y el instalador entre 5 y 15 minutos. Si tiene que bajar Max, suma unos 5 minutos más.</p></div>
+        <div><p><strong>Cuánto tarda.</strong> Con una conexión de unos 20 Mbps, la descarga desde esta página toma un par de minutos y el instalador entre 5 y 15 minutos. Si tiene que bajar Max, suma unos 5 minutos en Windows u 8 en Mac.</p></div>
       </div>
       <div class="aviso info">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01M2 9a15 15 0 0 1 20 0"/></svg>
@@ -397,29 +531,31 @@ footer .band{padding-block:28px}
   <div class="in">
     <div class="cab-sec">
       <h2>Requisitos</h2>
-      <p class="sub">Un computador con Windows y lo que ya usas para tocar. Para responder en vivo sin eco, lo ideal son audífonos.</p>
+      <p class="sub">Un Mac o un PC con Windows, y lo que ya usas para tocar. Para responder en vivo sin eco, lo ideal son audífonos.</p>
     </div>
     <div class="req">
-      <div class="tarjeta"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10 4.5v7H3zM11 4.4 21 3v8.5H11zM3 12.5h7v7l-7-1zM11 12.5h10V21l-10-1.4z"/></svg><strong>Mac o Windows</strong><span>Mac con chip Apple o Intel, o Windows 10 u 11 de 64 bits.</span></div>
-      <div class="tarjeta"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h4M7 14h2"/></svg><strong>1 GB libre</strong><span>Si ya tienes Python y Max. Unos 4 GB si hay que instalar Max.</span></div>
+      <div class="tarjeta"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M1 20h22"/></svg><strong>Mac o Windows</strong><span>Mac con chip Apple o Intel y macOS 11 o más nuevo, o Windows 10 u 11 de 64 bits.</span></div>
+      <div class="tarjeta"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h4M7 14h2"/></svg><strong>1,2 GB libres</strong><span>Si ya tienes Python y Max. Unos 4 GB si hay que instalar Max.</span></div>
       <div class="tarjeta"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01M2 9a15 15 0 0 1 20 0"/></svg><strong>Internet</strong><span>Solo durante la instalación. Después funciona sin conexión.</span></div>
       <div class="tarjeta"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><strong>Micrófono o interfaz</strong><span>El del computador, una interfaz USB o un micrófono Bluetooth.</span></div>
       <div class="tarjeta"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg><strong>Audífonos</strong><span>Recomendados. Con parlantes funciona, con un eco leve.</span></div>
     </div>
 
-    <h3 style="margin-top:56px;font-size:24px">Qué queda instalado y dónde</h3>
-    <div class="dos">
+    <div class="faq tecnico"><details id="instalado">
+      <summary><h3>Qué queda instalado y dónde <small>El programa va en tu carpeta de usuario y se desinstala como cualquier otro. Aquí están las rutas exactas.</small></h3></summary>
+    <div class="r"><div class="dos">
       <ul class="lista-ico tarjeta">
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3z"/></svg><div><strong>El programa y sus grabaciones</strong>En Mac, en <code>Inicio › Librería › Application Support › Improvisador musical</code>. En Windows, en <code>%LOCALAPPDATA%\Programs\Improvisador musical</code> o la carpeta que elijas. No modifica archivos del sistema ni pide permisos de administrador; solo el instalador oficial de Max los pide, si hay que instalarlo.</div></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3z"/></svg><div><strong>El programa y sus grabaciones</strong>En Mac, en <code>~/Library/Application Support/Improvisador musical</code>. En Windows, en <code>%LOCALAPPDATA%\Programs\Improvisador musical</code> o la carpeta que elijas. No modifica archivos del sistema. En Windows, solo el instalador oficial de Max pide permisos de administrador; en Mac, solo el de Python pide tu contraseña. En ambos casos, únicamente si hay que instalarlos.</div></li>
         <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 15l6-6M10 9h5v5"/></svg><div><strong>Acceso directo «Improvisador musical»</strong>En Mac, en la carpeta Aplicaciones y, si lo eliges, en el Dock. En Windows, en el escritorio y en el menú Inicio. Abre el lanzador. Si ya tienes uno con ese nombre que apunta a otra copia, el nuevo se llama «Improvisador musical (instalado)».</div></li>
         <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg><div><strong>Max 9 y FluCoMa</strong>Max se instala desde su instalador oficial, si no lo tenías. FluCoMa queda dentro de los paquetes de Max.</div></li>
       </ul>
       <ul class="lista-ico tarjeta">
         <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><div><strong>Desinstalar</strong>En Mac, abre «Desinstalar Improvisador musical» en la carpeta Aplicaciones. En Windows, Configuración › Aplicaciones › Aplicaciones instaladas › Improvisador musical › Desinstalar.</div></li>
         <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/></svg><div><strong>Tus grabaciones de sesión</strong>Quedan en la carpeta de grabaciones del programa; el botón «Abrir grabaciones» del panel la muestra.</div></li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Python y sus paquetes</strong>Si el instalador tuvo que agregarlos, también quedan en tu usuario y sirven para otros programas.</div></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Python y sus paquetes</strong>Si faltaba, Python queda instalado y sirve para otros programas. En Windows los paquetes quedan en tu usuario; en Mac, dentro de la carpeta del programa.</div></li>
       </ul>
-    </div>
+    </div></div>
+    </details></div>
   </div>
 </section>
 
@@ -429,12 +565,12 @@ footer .band{padding-block:28px}
       <h2>Primeros pasos después de instalar</h2>
       <p class="sub">La primera vez toma unos dos minutos. Las siguientes, basta con abrir y tocar.</p>
     </div>
-    <ol class="inicio-pasos">
-      <li><div class="pt"><b>1</b></div><h3>Abre el lanzador</h3><p>Ponte los audífonos y abre el acceso directo <strong>Improvisador musical</strong>. Espera la revisión de requisitos.</p></li>
-      <li><div class="pt"><b>2</b></div><h3>Pruebas de audio</h3><p>Elige tu entrada y tu salida. Haz en orden las pruebas de salida, silencio, señal y realimentación.</p></li>
-      <li><div class="pt"><b>3</b></div><h3>Iniciar proyecto</h3><p>Con todo aprobado, pulsa <strong>Iniciar proyecto</strong>. Max se abre en segundo plano y aparece el panel.</p></li>
-      <li><div class="pt"><b>4</b></div><h3>Empezar</h3><p>En el panel pulsa <strong>Empezar</strong> (<kbd>Espacio</kbd>), guarda silencio 3 segundos para calibrar y toca.</p></li>
-      <li><div class="pt"><b>5</b></div><h3>EN VIVO</h3><p>Pulsa <strong>EN VIVO</strong> (<kbd>V</kbd>): mientras tocas, siempre suena algo y contesta tus ataques encima.</p></li>
+    <ol class="inicio-pasos" role="list">
+      <li><div class="pt" aria-hidden="true"><b>1</b></div><h3>Abre el lanzador</h3><p>Ponte los audífonos y abre el acceso directo <strong>Improvisador musical</strong>. Espera la revisión de requisitos.</p></li>
+      <li><div class="pt" aria-hidden="true"><b>2</b></div><h3>Pruebas de audio</h3><p>Elige tu entrada y tu salida. Haz en orden las pruebas de salida, silencio, señal y realimentación.</p></li>
+      <li><div class="pt" aria-hidden="true"><b>3</b></div><h3>Iniciar proyecto</h3><p>Con todo aprobado, pulsa <strong>Iniciar proyecto</strong>. Max se abre en segundo plano y aparece el panel.</p></li>
+      <li><div class="pt" aria-hidden="true"><b>4</b></div><h3>Empezar</h3><p>En el panel pulsa <strong>Empezar</strong> (<kbd>Espacio</kbd>), guarda silencio 3 segundos para calibrar y toca.</p></li>
+      <li><div class="pt" aria-hidden="true"><b>5</b></div><h3>EN VIVO</h3><p>Pulsa <strong>EN VIVO</strong> (<kbd>V</kbd>): mientras tocas, siempre suena algo y contesta tus ataques encima.</p></li>
     </ol>
   </div>
 </section>
@@ -448,7 +584,7 @@ footer .band{padding-block:28px}
     <div class="faq">
       <details>
         <summary>¿Por qué aparece un aviso de seguridad al abrir el instalador?</summary>
-        <div class="r"><p>Mac y Windows avisan con los programas que no tienen una firma comercial (cuesta dinero cada año). En Mac: Ajustes del Sistema › Privacidad y seguridad › <strong>Abrir igualmente</strong>. En Windows: <strong>Más información</strong> › <strong>Ejecutar de todas formas</strong>. Solo hace falta la primera vez.</p></div>
+        <div class="r"><p>Mac y Windows avisan con los programas que no tienen una firma comercial (cuesta dinero cada año). En Mac: Configuración del Sistema (o Ajustes del Sistema) › Privacidad y seguridad › <strong>Abrir igualmente</strong>. En Windows: <strong>Más información</strong> › <strong>Ejecutar de todas formas</strong>. Solo hace falta la primera vez.</p></div>
       </details>
       <details>
         <summary>¿Funciona con audífonos o parlantes Bluetooth?</summary>
@@ -464,11 +600,11 @@ footer .band{padding-block:28px}
       </details>
       <details>
         <summary>¿Cómo lo desinstalo?</summary>
-        <div class="r"><p>En Mac: abre «Desinstalar Improvisador musical» en la carpeta Aplicaciones; tus grabaciones pasan a la carpeta Música. En Windows: Configuración › Aplicaciones › Aplicaciones instaladas, busca <strong>Improvisador musical</strong> y elige Desinstalar. Si tienes grabaciones, te ofrece moverlas a <code>Documentos\Improvisador musical - grabaciones</code>, y quita FluCoMa solo si lo instaló el asistente. Max y Python son programas aparte: si no los usas para otra cosa, se desinstalan desde la misma lista.</p></div>
+        <div class="r"><p>En Mac: abre «Desinstalar Improvisador musical» en la carpeta Aplicaciones; tus grabaciones pasan a la carpeta Música. En Windows: Configuración › Aplicaciones › Aplicaciones instaladas, busca <strong>Improvisador musical</strong> y elige Desinstalar. Si tienes grabaciones, te ofrece moverlas a <code>Documentos\Improvisador musical - grabaciones</code>, y quita FluCoMa solo si lo instaló el asistente. Max y Python son programas aparte y no se tocan: si no los usas para otra cosa, desinstálalos por separado.</p></div>
       </details>
       <details>
         <summary>¿El programa envía mi audio a internet?</summary>
-        <div class="r"><p>No. El programa funciona sin enviar nada a internet: el audio se analiza y se responde en tu computador, y las grabaciones de las pruebas de audio no se guardan. Solo el instalador usa internet: comprueba la conexión (pypi.org, python.org y cycling74.com) y descarga Python, sus paquetes y Max cuando faltan.</p></div>
+        <div class="r"><p>No. El programa funciona sin enviar nada a internet: el audio se analiza y se responde en tu computador, y las grabaciones de las pruebas de audio no se guardan. Solo el instalador usa internet: comprueba la conexión y descarga lo que falte de python.org, pypi.org, cycling74.com y, en Mac, github.com (FluCoMa).</p></div>
       </details>
       <details>
         <summary>¿Qué pasa si se corta el wifi?</summary>
@@ -478,8 +614,8 @@ footer .band{padding-block:28px}
         <summary>¿Necesito saber de computación?</summary>
         <div class="r"><p>No. Descargas un archivo, lo abres y sigues el asistente. Después, el programa revisa solo tu micrófono y tus audífonos antes de empezar y te dice qué hacer si algo falta.</p></div>
       </details>
-      <details>
-        <summary>Licencias</summary>
+      <details id="licencias">
+        <summary>Licencias de terceros</summary>
         <div class="r"><p>Max es un programa de Cycling '74: no viene dentro de este instalador, que descarga el instalador oficial desde su sitio. FluCoMa se distribuye con licencia BSD de 3 cláusulas. Python y sus paquetes conservan sus propias licencias libres y se descargan desde python.org y PyPI.</p></div>
       </details>
     </div>
@@ -488,54 +624,226 @@ footer .band{padding-block:28px}
 </main>
 
 <footer>
-  <div class="band"><div class="in">
-    <span>Improvisador musical · versión 1.0.0</span>
-    <span>Para Mac y Windows · Max es un producto de Cycling '74</span>
+  <div class="band"><div class="in" style="display:block">
+    <div class="pie">
+      <section>
+        <h2>Autoría</h2>
+        <p>Programa creado por <strong>Leonel Maulen</strong>, Ingeniero Civil Electrónico PUCV.</p>
+        <p>Grabaciones del Instituto de Música de la PUCV, usadas con su autorización.</p>
+      </section>
+      <section>
+        <h2>Ayuda y errores</h2>
+        <p>Escribe a <a href="mailto:leonel.maulen.c@mail.pucv.cl?subject=Improvisador%20musical">leonel.maulen.c@mail.pucv.cl</a> o <a href="https://github.com/keonel/improvisador-musical/issues">reporta el error en GitHub</a> (pide una cuenta gratuita).</p>
+        <p>Cuenta qué computador usas, la versión del programa y en qué paso falló.</p>
+      </section>
+      <section>
+        <h2>Versiones</h2>
+        <!-- Versión nueva: duplica este <details>, ponlo arriba y deja «open» solo en la más reciente. -->
+        <details open>
+          <summary>1.0.0, <time datetime="2026-12-24">24-12-2026</time></summary>
+          <ul>
+            <li>Primera versión pública, para Mac y Windows.</li>
+            <li>Siete estilos de respuesta y modo EN VIVO.</li>
+            <li>Lanzador con pruebas de audio y grabación de la sesión.</li>
+          </ul>
+        </details>
+        <p><a href="https://github.com/keonel/improvisador-musical/releases">Todas las versiones</a></p>
+      </section>
+    </div>
+    <p class="pie-fin">Improvisador musical 1.0.0 para Mac y Windows. Max es un producto de Cycling '74. <a href="#licencias">Licencias de Max, FluCoMa y Python</a>.</p>
   </div></div>
 </footer>
 
+<dialog class="visor" id="visor" aria-labelledby="visorTx">
+  <div class="visor-cab">
+    <p id="visorTx" aria-live="polite"></p>
+    <button class="btn" type="button" id="visorReal" aria-pressed="false">Tamaño real</button>
+    <button class="btn" type="button" id="visorAnt">Anterior</button>
+    <button class="btn" type="button" id="visorSig">Siguiente</button>
+    <button class="btn" type="button" id="visorCerrar" autofocus>Cerrar</button>
+  </div>
+  <div class="visor-img" tabindex="0" role="group" aria-label="Captura ampliada"><img alt=""></div>
+</dialog>
+<p class="oculto" id="anuncio" role="status"></p>
+
 <script>
 {
-const MAC = "https://github.com/keonel/improvisador-musical/releases/latest/download/Improvisador-musical-Mac.dmg";
-const WIN = "https://github.com/keonel/improvisador-musical/releases/latest/download/Instalar-Improvisador-musical.exe";
+const $ = (id) => document.getElementById(id);
+const todos = (sel) => [...document.querySelectorAll(sel)];
+const decir = (t) => { $("anuncio").textContent = ""; setTimeout(() => { $("anuncio").textContent = t; }, 50); };
+
+/* --- Sistema de quien visita. Los enlaces y pesos se escriben una sola vez, en el HTML. --- */
 const ua = navigator.userAgent || "";
 const pl = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
 const movil = /Android|iPhone|iPad|iPod/i.test(ua) || (/Mac/i.test(pl) && navigator.maxTouchPoints > 1);
-const esMac = !movil && /Mac/i.test(pl + " " + ua);
-const esWin = !movil && /Win/i.test(pl + " " + ua);
-const $ = (id) => document.getElementById(id);
-const boton = $("bPrincipal"), texto = $("bPrincipalTx"), nota = $("notaBtn"), otros = $("otros");
+const propio = movil ? "" : /Mac/i.test(pl + " " + ua) ? "mac" : /Win/i.test(pl + " " + ua) ? "windows" : "";
 
-function otroSistema(etiqueta, url, nombre) {
-  otros.textContent = etiqueta + " ";
-  const a = document.createElement("a");
-  a.href = url;
-  a.textContent = nombre;
-  otros.append(a);
-  otros.hidden = false;
+/* --- Pestañas --- */
+const pestanas = todos("[role=tab]");
+function elegir(id, enfocar) {
+  for (const t of pestanas) {
+    const activa = t.dataset.panel === id;
+    t.setAttribute("aria-selected", activa);
+    t.tabIndex = activa ? 0 : -1;
+    $(t.dataset.panel).hidden = !activa;
+    if (activa && enfocar) t.focus();
+  }
 }
+for (const [i, t] of pestanas.entries()) {
+  const panel = $(t.dataset.panel);
+  panel.setAttribute("role", "tabpanel");
+  panel.setAttribute("aria-labelledby", t.id);
+  if (t.dataset.panel === propio) t.append(Object.assign(document.createElement("small"), { textContent: "Tu computador" }));
+  t.addEventListener("click", () => elegir(t.dataset.panel));
+  t.addEventListener("keydown", (e) => {
+    const n = pestanas.length;
+    const a = { ArrowRight: (i + 1) % n, ArrowLeft: (i + n - 1) % n, Home: 0, End: n - 1 }[e.key];
+    if (a === undefined) return;
+    e.preventDefault();
+    elegir(pestanas[a].dataset.panel, true);
+  });
+}
+$("tabs").hidden = false;
+$("sistemas").classList.add("en-tabs");
+elegir(propio || "mac");
 
-if (esMac) {
-  boton.href = MAC;
-  texto.textContent = "Descargar para Mac";
-  nota.textContent = "Gratis. Después sigue los 4 pasos para Mac de más abajo.";
-  otroSistema("¿Usas Windows?", WIN, "Descargar para Windows");
-  $("sMac").classList.add("tuyo");
-} else if (esWin) {
-  boton.href = WIN;
-  texto.textContent = "Descargar para Windows";
-  nota.textContent = "Gratis. Después sigue los 3 pasos para Windows de más abajo.";
-  otroSistema("¿Usas Mac?", MAC, "Descargar para Mac");
-  $("sWin").classList.add("tuyo");
+/* --- Enlaces directos: #mac y #windows abren su pestaña; #licencias y similares, su desplegable --- */
+function seguirHash() {
+  const destino = location.hash.length > 1 && $(decodeURIComponent(location.hash.slice(1)));
+  if (!destino) return;
+  if (pestanas.some((t) => t.dataset.panel === destino.id)) { elegir(destino.id); destino.scrollIntoView(); }
+  else if (destino.tagName === "DETAILS") { destino.open = true; destino.scrollIntoView(); }
+}
+addEventListener("hashchange", seguirHash);
+seguirHash();
+
+/* --- Botón principal --- */
+const boton = $("bPrincipal"), nota = $("notaBtn"), otros = $("otros");
+if (propio) {
+  const nombre = { mac: "Mac", windows: "Windows" };
+  const otro = propio === "mac" ? "windows" : "mac";
+  const enlace = (id) => $(id).querySelector("a[data-peso]");
+  boton.href = enlace(propio).href;
+  $("bPrincipalTx").textContent = "Descargar para " + nombre[propio];
+  nota.textContent = enlace(propio).dataset.peso + ", gratis. Al pulsar, te llevamos a los pasos de instalación.";
+  const a = Object.assign(document.createElement("a"), { href: "#" + otro, textContent: "Ver la descarga para " + nombre[otro] });
+  otros.append("¿Usas " + nombre[otro] + "? ", a);
+  otros.hidden = false;
+  boton.addEventListener("click", () => {
+    elegir(propio);
+    setTimeout(() => $("descargas").scrollIntoView(), 400);
+  });
 } else if (movil) {
-  texto.textContent = "Ver las descargas";
+  $("bPrincipalTx").textContent = "Ver las descargas";
   nota.textContent = "Se instala en un computador Mac o Windows. Abre esta página desde tu computador.";
 }
 
-if (esMac || esWin) {
-  boton.addEventListener("click", () => {
-    setTimeout(() => { $("descargas").scrollIntoView({ behavior: "smooth" }); }, 400);
+/* --- Copiar SHA-256 --- */
+for (const b of todos("[data-copia]")) {
+  b.hidden = false;
+  b.addEventListener("click", async () => {
+    const codigo = $(b.dataset.copia);
+    try {
+      await navigator.clipboard.writeText(codigo.textContent.trim());
+      b.textContent = "Copiado";
+      decir("SHA-256 copiado");
+    } catch {
+      getSelection().selectAllChildren(codigo);
+      b.textContent = "Seleccionado: pulsa Ctrl o Cmd + C";
+      decir("No se pudo copiar solo. El código quedó seleccionado.");
+    }
+    setTimeout(() => { b.textContent = "Copiar SHA-256"; }, 3000);
   });
+}
+
+/* --- Menú en pantallas chicas --- */
+const menu = $("menu"), bMenu = $("bMenu");
+const abrirMenu = (si) => { menu.classList.toggle("abierto", si); bMenu.setAttribute("aria-expanded", si); };
+bMenu.hidden = false;
+bMenu.addEventListener("click", () => abrirMenu(!menu.classList.contains("abierto")));
+menu.addEventListener("click", (e) => { if (e.target.closest("a")) abrirMenu(false); });
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && menu.classList.contains("abierto")) { abrirMenu(false); bMenu.focus(); }
+});
+
+/* --- Sección activa --- */
+if ("IntersectionObserver" in window) {
+  const ojo = new IntersectionObserver((entradas) => {
+    for (const e of entradas) {
+      for (const a of todos('header a[href="#' + e.target.id + '"]:not(.marca)')) {
+        if (e.isIntersecting) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+      }
+    }
+  }, { rootMargin: "-35% 0px -64% 0px" });
+  todos("main > section[id]").forEach((s) => ojo.observe(s));
+}
+
+/* --- Capturas ampliadas --- */
+const visor = $("visor"), capturas = todos(".ampliar");
+if (visor.showModal) {
+  const img = visor.querySelector("img"), marco = visor.querySelector(".visor-img"), bReal = $("visorReal");
+  let actual = 0;
+  const real = (si) => { visor.classList.toggle("real", si); bReal.setAttribute("aria-pressed", si); marco.scrollTo(0, 0); };
+  const mostrar = (i) => {
+    actual = (i + capturas.length) % capturas.length;
+    const a = capturas[actual], mini = a.querySelector("img");
+    img.src = a.href;
+    img.alt = mini.alt;
+    img.width = mini.getAttribute("width");
+    img.height = mini.getAttribute("height");
+    $("visorTx").textContent = (actual + 1) + " de " + capturas.length + ". " + a.closest("figure").querySelector("figcaption").textContent;
+    marco.scrollTo(0, 0);
+  };
+  capturas.forEach((a, i) => {
+    a.setAttribute("aria-haspopup", "dialog");
+    a.addEventListener("click", (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      mostrar(i);
+      visor.showModal();
+      real(innerWidth < 760);          // en el celular, ajustada no se lee
+    });
+  });
+  bReal.addEventListener("click", () => real(!visor.classList.contains("real")));
+  $("visorAnt").addEventListener("click", () => mostrar(actual - 1));
+  $("visorSig").addEventListener("click", () => mostrar(actual + 1));
+  $("visorCerrar").addEventListener("click", () => visor.close());
+  visor.addEventListener("click", (e) => { if (e.target === visor) visor.close(); });
+  visor.addEventListener("keydown", (e) => {
+    if (document.activeElement === marco && visor.classList.contains("real")) return;   // ahí las flechas desplazan
+    if (e.key === "ArrowLeft") mostrar(actual - 1);
+    if (e.key === "ArrowRight") mostrar(actual + 1);
+  });
+  visor.addEventListener("close", () => capturas[actual].focus());
+}
+
+/* --- Demo de audio: sin JavaScript queda el reproductor del navegador --- */
+const audio = $("demoAudio");
+if (!$("demo").hidden) {
+  const bPlay = $("demoPlay"), barra = $("demoBarra"), tiempo = $("demoTiempo");
+  const mmss = (s) => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+  const pintar = () => {
+    const d = audio.duration || 0;
+    barra.max = d || 1;
+    barra.value = audio.currentTime;
+    barra.style.setProperty("--p", (d ? audio.currentTime / d * 100 : 0) + "%");
+    barra.setAttribute("aria-valuetext", mmss(audio.currentTime) + " de " + mmss(d));
+    tiempo.textContent = mmss(audio.currentTime) + " / " + mmss(d);
+  };
+  const estado = () => {
+    bPlay.classList.toggle("sonando", !audio.paused);
+    bPlay.setAttribute("aria-label", audio.paused ? "Reproducir la demo" : "Pausar la demo");
+  };
+  audio.controls = false;
+  audio.preload = "metadata";
+  $("demoCtl").hidden = false;
+  bPlay.addEventListener("click", () => {
+    if (audio.paused) audio.play().catch(() => decir("No se pudo reproducir la demo.")); else audio.pause();
+  });
+  barra.addEventListener("input", () => { audio.currentTime = +barra.value; pintar(); });
+  for (const ev of ["loadedmetadata", "timeupdate", "seeked", "ended"]) audio.addEventListener(ev, pintar);
+  for (const ev of ["play", "pause", "ended"]) audio.addEventListener(ev, estado);
+  pintar();
 }
 }
 </script>
