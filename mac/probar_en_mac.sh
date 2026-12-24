@@ -155,14 +155,16 @@ import json, sys
 d = json.load(open(sys.argv[1]))
 for clave, r in d.get("revisiones", {}).items():
     print(f"[{r['estado']:5}] {r['nombre']}: {r['detalle']}")
-# «motor» no es esencial aquí: abierta con open, la app no hereda el PATH de Node del
-# runner (el paso 8 corre esas pruebas directamente)
-esenciales = ("python", "paquetes", "archivos", "base", "timbre", "flucoma")
+# Todo en verde, sin ningún aviso: es lo que ve una persona recién instalada
+esenciales = ("python", "paquetes", "archivos", "base", "timbre", "flucoma", "motor", "licencia")
 malos = [c for c in esenciales if d.get("revisiones", {}).get(c, {}).get("estado") != "ok"]
+malos += [c for c, r in d.get("revisiones", {}).items() if c != "max" and r["estado"] != "ok" and c not in malos]
+if malos:
+    print("No están en verde:", malos)
 print("Max no se instala en la prueba: su revisión falla a propósito.")
 sys.exit(1 if malos else 0)
 FIN_PY
-[ $? = 0 ] && bien "Lanzador: Python, paquetes, archivos, base, timbre y FluCoMa correctos" \
+[ $? = 0 ] && bien "Lanzador: las 8 revisiones que no son Max, en verde y sin avisos" \
   || mal "Alguna revisión esencial del lanzador falló"
 fin
 
@@ -191,7 +193,10 @@ fin
 
 # ---------------------------------------------------------------------------
 grupo "10. Prueba de humo: ventanas del lanzador y del panel"
-"$PY" -I "$AQUI/humo_ventanas.py" "$INSTALADA/Programa" "$PRUEBA" 2>&1 | tee "$PRUEBA/humo.log"
+# Sin Node en el PATH ni en sus carpetas habituales, como el Mac de una persona cualquiera
+RUTA_SIN_NODE="/usr/bin:/bin:/usr/sbin:/sbin"
+echo "node visible para el lanzador: $(PATH="$RUTA_SIN_NODE" command -v node || echo no)"
+PATH="$RUTA_SIN_NODE" IMPROVISADOR_SIN_NODE=1 "$PY" -I "$AQUI/humo_ventanas.py" "$INSTALADA/Programa" "$PRUEBA" 2>&1 | tee "$PRUEBA/humo.log"
 codigo=${PIPESTATUS[0]}
 if [ "$codigo" = 0 ]; then
   grep -q "^OMITIDA" "$PRUEBA/humo.log" && aviso "Prueba de humo omitida: sin sesión gráfica" || bien "Lanzador y panel abren sus ventanas; atajos con Cmd"

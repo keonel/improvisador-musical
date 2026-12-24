@@ -7,6 +7,7 @@ escribir no haga nada y que ningún botón corte su texto. Si el Mac no tiene se
 abrir ventanas), lo dice con «OMITIDA» y termina con 0. Termina con 1 si una ventana no se
 puede construir o si fallan las revisiones que no dependen de Max ni del audio.
 """
+import os
 import subprocess
 import sys
 import tempfile
@@ -46,6 +47,8 @@ def lanzador():
     import plataforma
     import tema
     from interfaz import BotonPlano, Lanzador
+    if os.environ.get("IMPROVISADOR_SIN_NODE"):      # el Mac de GitHub trae Node; el de un músico, no
+        plataforma.buscar_ejecutable = lambda *a, **k: None
     raiz = tk.Tk()
     tema.preparar_ventana(raiz)
     v = Lanzador(raiz)
@@ -67,8 +70,9 @@ def lanzador():
         print("El lanzador no terminó de revisar en 120 s")
         return False
     estados = {r.clave: r.estado for r in v.requisitos}
-    necesarios = ("python", "paquetes", "archivos", "base", "timbre")
+    necesarios = ("python", "paquetes", "archivos", "base", "timbre", "motor", "licencia")
     malos = [c for c in necesarios if estados.get(c) != "ok"]
+    malos += [c for c, e in estados.items() if e == "aviso" and c not in malos]    # nada en amarillo
     if malos:
         print("Revisiones que deberían estar bien y no lo están:", malos)
     return not malos
