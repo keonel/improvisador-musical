@@ -27,12 +27,17 @@ on:
         required: false
         default: true
         type: boolean
+      equipo:
+        description: "Mac donde se arma y prueba (macos-latest: chip Apple; macos-15-intel: Intel)"
+        required: false
+        default: macos-latest
+        type: string
 
 permissions:
   contents: write
 
 concurrency:
-  group: mac-${{ github.event.release.tag_name || inputs.etiqueta }}
+  group: mac-${{ github.event.release.tag_name || inputs.etiqueta }}-${{ inputs.equipo || 'macos-latest' }}
   cancel-in-progress: false
 
 jobs:
@@ -60,7 +65,7 @@ jobs:
     name: Armar y probar (macOS)
     needs: revisar
     if: needs.revisar.outputs.falta == 'si'
-    runs-on: macos-latest
+    runs-on: ${{ inputs.equipo || 'macos-latest' }}
     timeout-minutes: 60
     env:
       ETIQUETA: ${{ github.event.release.tag_name || inputs.etiqueta }}
