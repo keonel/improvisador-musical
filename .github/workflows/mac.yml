@@ -1,0 +1,96 @@
+# Arma y prueba en un Mac real el instalador del Improvisador musical para macOS.
+#
+# 1. Descarga del Release la carga útil (Improvisador-musical-Mac-carga.zip + .sha256),
+#    generada en Windows con: construir.py --mac
+# 2. Compila el pequeño ejecutable de las .app, firma ad hoc y arma el .dmg (mac/armar_dmg.sh).
+# 3. Instala en modo de prueba desde el .dmg (Python oficial de python.org, paquetes de PyPI,
+#    FluCoMa de GitHub; Max no se descarga) y revisa todo (mac/probar_en_mac.sh).
+# 4. Si todo salió bien, sube Improvisador-musical-Mac.dmg al mismo Release.
+#
+# Se dispara al publicar un Release o a mano (Actions › Instalador para Mac › Run workflow).
+# Solo usa GITHUB_TOKEN (permiso contents: write para subir el .dmg).
+name: Instalador para Mac
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      etiqueta:
+        description: "Etiqueta del Release que tiene la carga útil (por ejemplo v1.0.0)"
+        required: true
+        type: string
+      subir:
+        description: "Subir el .dmg al Release si las pruebas pasan"
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mac-${{ github.event.release.tag_name || inputs.etiqueta }}
+  cancel-in-progress: false
+
+jobs:
+  mac:
+    name: Armar y probar (macOS)
+    runs-on: macos-latest
+    timeout-minutes: 60
+    env:
+      ETIQUETA: ${{ github.event.release.tag_name || inputs.etiqueta }}
+      SUBIR: ${{ github.event_name == 'release' || inputs.subir }}
+      GH_TOKEN: ${{ github.token }}
+      CARGA: Improvisador-musical-Mac-carga.zip
+      DMG: Improvisador-musical-Mac.dmg
+    steps:
+      - name: Obtener los guiones del repositorio
+        uses: actions/checkout@v4
+
+      - name: Datos del Mac
+        run: |
+          sw_vers
+          uname -m
+          echo "Repositorio: $GITHUB_REPOSITORY · Release: $ETIQUETA · subir: $SUBIR"
+          df -h "$RUNNER_TEMP" | tail -1
+
+      - name: Descargar la carga útil del Release
+        run: |
+          mkdir -p trabajo
+          gh release download "$ETIQUETA" --repo "$GITHUB_REPOSITORY" --pattern "$CARGA" \
+            --pattern "$CARGA.sha256" --dir trabajo --clobber
+          ls -l trabajo
+          cd trabajo && shasum -a 256 -c "$CARGA.sha256"
+
+      - name: Armar la app y el .dmg
+        run: bash mac/armar_dmg.sh "trabajo/$CARGA" "trabajo/salida"
+
+      - name: Node.js para las pruebas del motor
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Instalar desde el .dmg y probar
+        run: bash mac/probar_en_mac.sh "trabajo/salida/$DMG" "trabajo/$CARGA" "trabajo/prueba"
+
+      - name: Subir el .dmg al Release
+        if: env.SUBIR == 'true'
+        run: |
+          gh release upload "$ETIQUETA" "trabajo/salida/$DMG" "trabajo/salida/$DMG.sha256" \
+            --repo "$GITHUB_REPOSITORY" --clobber
+          echo "Subido: https://github.com/$GITHUB_REPOSITORY/releases/download/$ETIQUETA/$DMG"
+
+      - name: Guardar registros y capturas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultados-mac
+          if-no-files-found: ignore
+          retention-days: 14
+          path: |
+            trabajo/prueba/**/*.json
+            trabajo/prueba/**/*.log
+            trabajo/prueba/*.png
+            trabajo/prueba/resumen.txt
+            trabajo/salida/*.sha256
