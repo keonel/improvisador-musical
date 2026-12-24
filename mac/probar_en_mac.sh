@@ -194,7 +194,7 @@ grupo "10. Prueba de humo: ventanas del lanzador y del panel"
 "$PY" -I "$AQUI/humo_ventanas.py" "$INSTALADA/Programa" "$PRUEBA" 2>&1 | tee "$PRUEBA/humo.log"
 codigo=${PIPESTATUS[0]}
 if [ "$codigo" = 0 ]; then
-  grep -q "^OMITIDA" "$PRUEBA/humo.log" && aviso "Prueba de humo omitida: sin sesión gráfica" || bien "Lanzador y panel abren sus ventanas"
+  grep -q "^OMITIDA" "$PRUEBA/humo.log" && aviso "Prueba de humo omitida: sin sesión gráfica" || bien "Lanzador y panel abren sus ventanas; atajos con Cmd"
 else
   mal "La prueba de humo de las ventanas falló"
 fi

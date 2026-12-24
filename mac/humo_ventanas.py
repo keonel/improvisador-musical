@@ -2,7 +2,8 @@
 
     <python del entorno> mac/humo_ventanas.py <carpeta Programa> [carpeta para capturas]
 
-No abre Max (el lanzador solo revisa). Si el Mac no tiene sesión gráfica (tkinter no puede
+No abre Max (el lanzador solo revisa). En el panel revisa además los atajos con Cmd, que
+escribir no haga nada y que ningún botón corte su texto. Si el Mac no tiene sesión gráfica (tkinter no puede
 abrir ventanas), lo dice con «OMITIDA» y termina con 0. Termina con 1 si una ventana no se
 puede construir o si fallan las revisiones que no dependen de Max ni del audio.
 """
@@ -73,6 +74,67 @@ def lanzador():
     return not malos
 
 
+def revisar_atajos(raiz, p, hechas):
+    """Cmd + tecla hace lo suyo, escribir no hace nada y ningún texto queda cortado."""
+    from tkinter import font
+    esperado = {"<Command-Return>": "empezar_o_pausar", "<Command-e>": "alternar_en_vivo",
+                "<Command-k>": "calibrar", "<Command-r>": "grabar", "<Command-d>": "demostracion",
+                "<Command-E>": "alternar_en_vivo", "<Escape>": "silencio"}
+    solas = ["<space>", "<Return>"] + [f"<KeyPress-{x}>" for x in "dcrvekDCRVEK"]
+    raiz.focus_force()
+    bombear(raiz, 0.5)
+    malos = []
+    for evento in solas + list(esperado):
+        hechas.clear()
+        raiz.event_generate(evento)
+        raiz.update()
+        raiz.event_generate("<KeyRelease-e>")
+        raiz.update()
+        if hechas != ([esperado[evento]] if evento in esperado else []):
+            malos.append(f"{evento}: {hechas}")
+    normal = raiz.geometry()
+    raiz.geometry("%dx%d" % raiz.minsize())
+    bombear(raiz, 0.5)
+    for b in (p.boton_empezar, p.boton_vivo, *p.acciones.values()):
+        ancho = font.Font(font=b.cget("font")).measure(b.cget("text"))
+        print(f"  {b.cget('text')}: {ancho} de {b.winfo_width()} px")
+        if ancho > b.winfo_width():
+            malos.append("texto cortado: " + b.cget("text"))
+    capturar("panel_minimo.png")
+    raiz.geometry(normal)
+    bombear(raiz, 0.5)
+    print("Atajos:", "bien" if not malos else malos)
+    return not malos
+
+
+def teclas_reales(raiz, hechas):
+    """Lo mismo con el teclado del sistema (System Events), de principio a fin. Las teclas
+    solas no pueden hacer nada; si las de Cmd no llegan, solo se informa (puede faltar el
+    permiso de Accesibilidad o el foco)."""
+    bien = True
+    for orden, esperado in (('keystroke "d"', []), ('keystroke "cv "', []), ("key code 36", []),
+                            ('keystroke "e" using command down', ["alternar_en_vivo"]),
+                            ('keystroke "k" using command down', ["calibrar"]),
+                            ('keystroke "r" using command down', ["grabar"]),
+                            ('keystroke "d" using command down', ["demostracion"]),
+                            ("key code 36 using command down", ["empezar_o_pausar"]),
+                            ("key code 53", ["silencio"])):
+        hechas.clear()
+        p = subprocess.Popen(["osascript", "-e", f'tell application "System Events" to {orden}'],
+                             stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+        if not bombear(raiz, 15, lambda: p.poll() is not None):
+            p.kill()
+        bombear(raiz, 0.4)
+        error = p.stderr.read().strip()
+        if error:
+            print("Teclas reales: omitidas,", error[:160])
+            return bien
+        print(f"  tecla real {orden}: {hechas} {'' if hechas == esperado else '(se esperaba %s)' % esperado}")
+        if not esperado and hechas:
+            bien = False
+    return bien
+
+
 def panel():
     import tema
     from control import Controlador
@@ -84,13 +146,19 @@ def panel():
         tema.preparar_ventana(raiz)
         enlace = Enlace(Path(t) / "panel_clave.txt")
         control = Controlador(enlace, Preferencias(Path(t) / "ajustes_panel.json"))
+        hechas = []
+        for nombre in ("empezar_o_pausar", "alternar_en_vivo", "calibrar", "grabar", "demostracion",
+                       "silencio"):                  # sin Max no harían nada: se anota cuál se pidió
+            setattr(control, nombre, lambda *a, n=nombre: hechas.append(n))
         p = Panel(raiz, control, ventana_max=lambda visible: None, grabaciones=Path(t))
         tema.traer_al_frente(raiz)
         bombear(raiz, 4)
         print("Panel:", p.titulo.texto)
         capturar("panel.png")
+        bien = revisar_atajos(raiz, p, hechas)
+        bien = teclas_reales(raiz, hechas) and bien
         p.cerrar()
-    return True
+    return bien
 
 
 def main():

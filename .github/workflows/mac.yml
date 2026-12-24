@@ -8,6 +8,8 @@
 # 4. Si todo salió bien, sube Improvisador-musical-Mac.dmg al mismo Release.
 #
 # Se dispara al publicar un Release o a mano (Actions › Instalador para Mac › Run workflow).
+# A mano sirve también con un Release en borrador: así el .dmg queda armado y probado antes de
+# publicar. Al publicarlo no se vuelve a armar, porque cambiaría su SHA-256.
 # Solo usa GITHUB_TOKEN (permiso contents: write para subir el .dmg).
 name: Instalador para Mac
 
@@ -34,8 +36,30 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  revisar:
+    name: ¿Falta el .dmg?
+    runs-on: ubuntu-latest
+    outputs:
+      falta: ${{ steps.mirar.outputs.falta }}
+    steps:
+      - id: mirar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENTO: ${{ github.event_name }}
+          ETIQUETA: ${{ github.event.release.tag_name || inputs.etiqueta }}
+        run: |
+          falta=si
+          if [ "$EVENTO" = release ] && gh release view "$ETIQUETA" --repo "$GITHUB_REPOSITORY" \
+               --json assets --jq '.assets[].name' | grep -qx "Improvisador-musical-Mac.dmg"; then
+            falta=no
+            echo "::notice::El Release ya trae el .dmg armado y probado: se deja tal cual."
+          fi
+          echo "falta=$falta" >> "$GITHUB_OUTPUT"
+
   mac:
     name: Armar y probar (macOS)
+    needs: revisar
+    if: needs.revisar.outputs.falta == 'si'
     runs-on: macos-latest
     timeout-minutes: 60
     env:
