@@ -327,7 +327,7 @@ footer .band{padding-block:28px}
       <article class="tarjeta sistema" id="sMac">
         <div class="sis-cab">
           <span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M1 19h22"/></svg></span>
-          <div><h3>Mac</h3><p class="chico">Con chip Apple (M1 o más nuevo) o Intel</p></div>
+          <div><h3>Mac</h3><p class="chico">Chip Apple o Intel · macOS 11 o más nuevo</p></div>
         </div>
         <a class="btn ac grande" href="https://github.com/keonel/improvisador-musical/releases/latest/download/Improvisador-musical-Mac.dmg" id="dMac"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Descargar para Mac</a>
         <ol class="pasos-sis">
@@ -375,7 +375,7 @@ footer .band{padding-block:28px}
           <tr><td>Python 3.12</td><td>python.org</td><td>Solo si no tienes Python 3.10 o más nuevo, de 64 bits y con tkinter</td><td>27 MB</td></tr>
           <tr><td>Paquetes de Python (numpy, sounddevice, soundfile)</td><td>PyPI (pypi.org)</td><td>Solo los que falten</td><td>20 MB</td></tr>
           <tr><td>Max 9</td><td>cycling74.com, instalador oficial de Cycling '74</td><td>Solo si no tienes Max 8 o más nuevo</td><td>600 MB</td></tr>
-          <tr><td>FluCoMa (análisis de timbre)</td><td>Incluido en el instalador</td><td>Siempre, si falta en Max</td><td>—</td></tr>
+          <tr><td>FluCoMa (análisis de timbre)</td><td>Windows: incluido en el instalador. Mac: versión oficial desde github.com/flucoma</td><td>Si falta en Max</td><td>—</td></tr>
           <tr><td>Base de sonidos (730 fragmentos de 35 grabaciones)</td><td>Incluidas en el instalador, comprimidas sin pérdida</td><td>Siempre: se restauran al instalar</td><td>—</td></tr>
         </tbody>
       </table>
@@ -410,12 +410,12 @@ footer .band{padding-block:28px}
     <h3 style="margin-top:56px;font-size:24px">Qué queda instalado y dónde</h3>
     <div class="dos">
       <ul class="lista-ico tarjeta">
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3z"/></svg><div><strong>El programa y sus grabaciones</strong>En <code>%LOCALAPPDATA%\Programs\Improvisador musical</code>, o la carpeta que elijas. No modifica archivos del sistema ni pide permisos de administrador; solo el instalador oficial de Max los pide, si hay que instalarlo.</div></li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 15l6-6M10 9h5v5"/></svg><div><strong>Acceso directo «Improvisador musical»</strong>En el escritorio y en el menú Inicio. Abre el lanzador. Si ya tienes uno con ese nombre que apunta a otra copia, el nuevo se llama «Improvisador musical (instalado)».</div></li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg><div><strong>Max 9 y FluCoMa</strong>Max se instala con su propio instalador oficial, si no lo tenías. FluCoMa queda dentro de los paquetes de Max.</div></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3z"/></svg><div><strong>El programa y sus grabaciones</strong>En Mac, en <code>Inicio › Librería › Application Support › Improvisador musical</code>. En Windows, en <code>%LOCALAPPDATA%\Programs\Improvisador musical</code> o la carpeta que elijas. No modifica archivos del sistema ni pide permisos de administrador; solo el instalador oficial de Max los pide, si hay que instalarlo.</div></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 15l6-6M10 9h5v5"/></svg><div><strong>Acceso directo «Improvisador musical»</strong>En Mac, en la carpeta Aplicaciones y, si lo eliges, en el Dock. En Windows, en el escritorio y en el menú Inicio. Abre el lanzador. Si ya tienes uno con ese nombre que apunta a otra copia, el nuevo se llama «Improvisador musical (instalado)».</div></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg><div><strong>Max 9 y FluCoMa</strong>Max se instala desde su instalador oficial, si no lo tenías. FluCoMa queda dentro de los paquetes de Max.</div></li>
       </ul>
       <ul class="lista-ico tarjeta">
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><div><strong>Desinstalar</strong>Configuración › Aplicaciones › Aplicaciones instaladas › Improvisador musical › Desinstalar.</div></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><div><strong>Desinstalar</strong>En Mac, abre «Desinstalar Improvisador musical» en la carpeta Aplicaciones. En Windows, Configuración › Aplicaciones › Aplicaciones instaladas › Improvisador musical › Desinstalar.</div></li>
         <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/></svg><div><strong>Tus grabaciones de sesión</strong>Quedan en la carpeta de grabaciones del programa; el botón «Abrir grabaciones» del panel la muestra.</div></li>
         <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Python y sus paquetes</strong>Si el instalador tuvo que agregarlos, también quedan en tu usuario y sirven para otros programas.</div></li>
       </ul>
@@ -464,7 +464,7 @@ footer .band{padding-block:28px}
       </details>
       <details>
         <summary>¿Cómo lo desinstalo?</summary>
-        <div class="r"><p>En Windows: Configuración › Aplicaciones › Aplicaciones instaladas, busca <strong>Improvisador musical</strong> y elige Desinstalar. Si tienes grabaciones, te ofrece moverlas a <code>Documentos\Improvisador musical - grabaciones</code>, y quita FluCoMa solo si lo instaló el asistente. Max y Python son programas aparte: si no los usas para otra cosa, se desinstalan desde la misma lista.</p></div>
+        <div class="r"><p>En Mac: abre «Desinstalar Improvisador musical» en la carpeta Aplicaciones; tus grabaciones pasan a la carpeta Música. En Windows: Configuración › Aplicaciones › Aplicaciones instaladas, busca <strong>Improvisador musical</strong> y elige Desinstalar. Si tienes grabaciones, te ofrece moverlas a <code>Documentos\Improvisador musical - grabaciones</code>, y quita FluCoMa solo si lo instaló el asistente. Max y Python son programas aparte: si no los usas para otra cosa, se desinstalan desde la misma lista.</p></div>
       </details>
       <details>
         <summary>¿El programa envía mi audio a internet?</summary>
