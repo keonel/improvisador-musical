@@ -300,6 +300,26 @@ html:has(.visor[open]){overflow:hidden}
   .req .tarjeta svg{grid-row:span 2;margin:2px 0 0}
 }
 
+/* Versiones: una tarjeta por versión, con su vista y sus mejoras */
+.versiones{display:grid;gap:20px}
+.version{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr;gap:16px clamp(24px,4vw,56px);align-items:start;scroll-margin-top:84px}
+.version figure{margin:0;grid-column:2;grid-row:1/span 2}
+.version figcaption{font-size:14px;color:var(--tx3);margin-top:10px}
+.version.dos-vistas{grid-template-rows:none;row-gap:24px}
+.version.dos-vistas figure{grid-column:auto;grid-row:auto}
+.v-num{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0 0 6px;font-size:15px;color:var(--tx3)}
+.v-num .num{font-size:34px;line-height:1.1;color:var(--tx)}
+.v-num .actual{color:var(--ac);font-weight:600}
+.version h3{font-size:21px;margin:0}
+.mejoras{margin:0;padding-left:20px;display:grid;gap:10px;color:var(--tx2);font-size:15px}
+.mejoras li::marker{color:var(--ac)}
+.mejoras strong{color:var(--tx)}
+.foco{position:absolute;border:2px solid var(--tx);border-radius:8px;box-shadow:0 0 0 2px var(--cab),inset 0 0 0 1px var(--cab);pointer-events:none}
+@media (max-width:860px){
+  .version,.version.dos-vistas{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+  .version figure{grid-column:auto;grid-row:auto}
+}
+
 /* Pie */
 .pie{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;font-size:15px;color:var(--tx2)}
 .pie h2{font-size:17px;line-height:1.3;margin:0 0 8px;color:var(--tx)}
@@ -330,6 +350,7 @@ html:has(.visor[open]){overflow:hidden}
       <a class="solo-menu" href="#descargas">Descargar</a>
       <a href="#requisitos">Requisitos</a>
       <a href="#primeros-pasos">Primeros pasos</a>
+      <a href="#versiones">Versiones</a>
       <a href="#preguntas">Preguntas</a>
     </nav>
     <a class="btn btn-sup" href="#descargas">Descargar</a>
@@ -357,7 +378,7 @@ html:has(.visor[open]){overflow:hidden}
         </div>
         <p class="otros" id="otros" hidden></p>
         <ul class="datos-clave" aria-label="Datos del programa">
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12 12 20 4 12V4h8z"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/></svg>Versión <span class="num">1.1.0</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12 12 20 4 12V4h8z"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/></svg>Versión <span class="num">1.1.0</span> <a href="#versiones">Qué hay de nuevo</a></li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M1 20h22"/></svg>Mac con chip Apple o Intel</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10 4.5v7H3zM11 4.4 21 3v8.5H11zM3 12.5h7v7l-7-1zM11 12.5h10V21l-10-1.4z"/></svg>Windows 10 y 11</li>
         </ul>
@@ -577,7 +598,84 @@ html:has(.visor[open]){overflow:hidden}
   </div>
 </section>
 
-<section class="band" id="preguntas">
+<section class="band" id="versiones">
+  <div class="in">
+    <div class="cab-sec">
+      <h2>Qué trae cada versión</h2>
+      <p class="sub">Cómo se ve y qué mejora cada una, desde la más nueva. El recuadro blanco marca lo que cambió. Para actualizar, instala la nueva encima: conserva tus ajustes y grabaciones.</p>
+    </div>
+    <!-- Versión nueva: duplica el primer <article>, ponlo arriba y quita «Versión actual» del anterior.
+         Sus vistas van en img/versiones/ con el número en el nombre y no se vuelven a cambiar. -->
+    <div class="versiones">
+      <article class="tarjeta version dos-vistas" id="version-1.1.0" data-version="1.1.0" aria-labelledby="version-1.1.0-t">
+        <div>
+          <p class="v-num"><span class="num">1.1.0</span> <time datetime="2026-12-25">25-12-2026</time> <span class="actual">Versión actual</span></p>
+          <h3 id="version-1.1.0-t"><span class="oculto">Versión 1.1.0: </span>Tu propio sonido y hasta cuatro músicos</h3>
+        </div>
+        <ul class="mejoras">
+          <li><strong>Mis tomas:</strong> graba entre 10 y 60 segundos con «Nueva toma» y el programa te acompaña con lo que tocaste. Las tomas quedan guardadas para otro día.</li>
+          <li><strong>Hasta cuatro músicos a la vez:</strong> cada uno con su entrada, su estilo, sus instrumentos y su volumen.</li>
+          <li><strong>Pantallas chicas o ampliadas:</strong> ya caben todos los botones del panel.</li>
+        </ul>
+        <figure>
+          <div class="marco"><a class="ampliar" href="img/versiones/1.1.0-tomas.webp"><img src="img/versiones/1.1.0-tomas.webp" width="1180" height="931" loading="lazy" alt="Panel de la versión 1.1.0: botón «Nueva toma» y, en la actividad, una fila rosada «Mis tomas» con las respuestas hechas con la grabación de quien toca."><i class="foco" aria-hidden="true" style="left:32.2%;top:43.9%;width:30.5%;height:4.5%"></i><i class="foco" aria-hidden="true" style="left:1.7%;top:85.4%;width:60.2%;height:4.2%"></i><span aria-hidden="true">Ampliar</span></a></div>
+          <figcaption>El botón «Nueva toma» y, en rosado, las respuestas hechas con lo que grabaste.</figcaption>
+        </figure>
+        <figure>
+          <div class="marco"><a class="ampliar" href="img/versiones/1.1.0-musicos.webp"><img src="img/versiones/1.1.0-musicos.webp" width="1080" height="836" loading="lazy" alt="Lanzador de la versión 1.1.0 con tres músicos elegidos: Ana, Bruno y Carla, cada uno con su entrada, su medidor y el botón «Asignar tocando»."><i class="foco" aria-hidden="true" style="left:40.4%;top:19.5%;width:55.7%;height:24.5%"></i><span aria-hidden="true">Ampliar</span></a></div>
+          <figcaption>Al comenzar eliges cuántos músicos son y qué entrada usa cada uno.</figcaption>
+        </figure>
+      </article>
+      <article class="tarjeta version" id="version-1.0.2" data-version="1.0.2" aria-labelledby="version-1.0.2-t">
+        <div>
+          <p class="v-num"><span class="num">1.0.2</span> <time datetime="2026-12-24">24-12-2026</time></p>
+          <h3 id="version-1.0.2-t"><span class="oculto">Versión 1.0.2: </span>Sin alertas que no hacen falta</h3>
+        </div>
+        <ul class="mejoras">
+          <li>El lanzador ya no pide instalar Node.js: el motor viene probado en el instalador.</li>
+          <li>La licencia de Max ya no aparece como alerta. No hace falta para tocar, solo para guardar cambios en el patch.</li>
+        </ul>
+        <figure>
+          <div class="marco"><a class="ampliar" href="img/versiones/1.0.2-lanzador.webp"><img src="img/versiones/1.0.2-lanzador.webp" width="1080" height="872" loading="lazy" alt="Lanzador de la versión 1.0.2 con los diez requisitos en verde, incluidas las pruebas del motor y la licencia de Max."><i class="foco" aria-hidden="true" style="left:3.1%;top:60.0%;width:35.6%;height:5.4%"></i><i class="foco" aria-hidden="true" style="left:3.1%;top:71.4%;width:35.6%;height:5.3%"></i><span aria-hidden="true">Ampliar</span></a></div>
+          <figcaption>Los dos puntos que podían salir en amarillo, ahora en verde.</figcaption>
+        </figure>
+      </article>
+      <article class="tarjeta version" id="version-1.0.1" data-version="1.0.1" aria-labelledby="version-1.0.1-t">
+        <div>
+          <p class="v-num"><span class="num">1.0.1</span> <time datetime="2026-12-24">24-12-2026</time></p>
+          <h3 id="version-1.0.1-t"><span class="oculto">Versión 1.0.1: </span>Atajos que no se activan sin querer</h3>
+        </div>
+        <ul class="mejoras">
+          <li>Los atajos del panel ahora usan <kbd>Ctrl</kbd> (<kbd>Cmd</kbd> en Mac). Antes bastaba una letra, y escribir con esa ventana activa podía cambiar el modo.</li>
+          <li>Cada botón muestra su atajo nuevo, por ejemplo EN VIVO con <kbd>Ctrl</kbd>+<kbd>E</kbd>.</li>
+        </ul>
+        <figure>
+          <div class="marco"><a class="ampliar" href="img/versiones/1.0.1-atajos.webp"><img src="img/versiones/1.0.1-atajos.webp" width="1180" height="895" loading="lazy" alt="Panel de la versión 1.0.1: los botones Pausar, EN VIVO, Calibrar, Grabar y Demostración muestran atajos con la tecla Ctrl."><i class="foco" aria-hidden="true" style="left:0.9%;top:39.6%;width:63.2%;height:14.7%"></i><span aria-hidden="true">Ampliar</span></a></div>
+          <figcaption>Los botones del panel con sus atajos nuevos.</figcaption>
+        </figure>
+      </article>
+      <article class="tarjeta version" id="version-1.0.0" data-version="1.0.0" aria-labelledby="version-1.0.0-t">
+        <div>
+          <p class="v-num"><span class="num">1.0.0</span> <time datetime="2026-12-24">24-12-2026</time></p>
+          <h3 id="version-1.0.0-t"><span class="oculto">Versión 1.0.0: </span>Primera versión pública</h3>
+        </div>
+        <ul class="mejoras">
+          <li>Escucha lo que tocas y responde en vivo con 730 fragmentos de grabaciones reales, en Mac y Windows.</li>
+          <li>Siete estilos de respuesta y el modo EN VIVO.</li>
+          <li>Lanzador que revisa los requisitos y prueba el audio antes de empezar.</li>
+          <li>Grabación de la sesión en un archivo .wav.</li>
+        </ul>
+        <figure>
+          <div class="marco"><a class="ampliar" href="img/versiones/1.0.0-panel.webp"><img src="img/versiones/1.0.0-panel.webp" width="1180" height="895" loading="lazy" alt="Panel de la versión 1.0.0: estado «Respondiendo», medidores, botón EN VIVO, actividad de los últimos 12 segundos, estilos de respuesta y ajustes rápidos."><span aria-hidden="true">Ampliar</span></a></div>
+          <figcaption>El panel de la primera versión, respondiendo a un saxo.</figcaption>
+        </figure>
+      </article>
+    </div>
+    <p class="otros"><a href="https://github.com/keonel/improvisador-musical/releases">Descargar una versión anterior</a></p>
+  </div>
+</section>
+
+<section class="band alt" id="preguntas">
   <div class="in">
     <div class="cab-sec">
       <h2>Preguntas frecuentes</h2>
@@ -648,39 +746,8 @@ html:has(.visor[open]){overflow:hidden}
       </section>
       <section>
         <h2>Versiones</h2>
-        <!-- Versión nueva: duplica este <details>, ponlo arriba y deja «open» solo en la más reciente. -->
-        <details open>
-          <summary>1.1.0, <time datetime="2026-12-25">25-12-2026</time></summary>
-          <ul>
-            <li>Mis tomas: graba lo que tocas y el programa te acompaña con tu propio sonido.</li>
-            <li>Hasta cuatro músicos a la vez, cada uno con su entrada y su acompañamiento.</li>
-            <li>En pantallas chicas o ampliadas ya caben todos los botones del panel.</li>
-            <li>Si tienes una versión anterior, instala esta encima: conserva tus ajustes y grabaciones.</li>
-          </ul>
-        </details>
-        <details>
-          <summary>1.0.2, <time datetime="2026-12-24">24-12-2026</time></summary>
-          <ul>
-            <li>El lanzador ya no muestra las alertas de Node.js y de la licencia de Max: ninguna de las dos hace falta para tocar.</li>
-            <li>Si tienes una versión anterior, instala esta encima: conserva tus ajustes y grabaciones.</li>
-          </ul>
-        </details>
-        <details>
-          <summary>1.0.1, <time datetime="2026-12-24">24-12-2026</time></summary>
-          <ul>
-            <li>Los atajos del panel ahora usan Ctrl (Cmd en Mac): escribir con esa ventana activa ya no cambia el modo sin querer.</li>
-            <li>Si tienes la 1.0.0, instala esta encima: conserva tus ajustes y grabaciones.</li>
-          </ul>
-        </details>
-        <details>
-          <summary>1.0.0, <time datetime="2026-12-24">24-12-2026</time></summary>
-          <ul>
-            <li>Primera versión pública, para Mac y Windows.</li>
-            <li>Siete estilos de respuesta y modo EN VIVO.</li>
-            <li>Lanzador con pruebas de audio y grabación de la sesión.</li>
-          </ul>
-        </details>
-        <p><a href="https://github.com/keonel/improvisador-musical/releases">Todas las versiones</a></p>
+        <p><a href="#versiones">Qué trae cada versión</a></p>
+        <p><a href="https://github.com/keonel/improvisador-musical/releases">Descargar una versión anterior</a></p>
       </section>
     </div>
     <p class="pie-fin">Improvisador musical 1.1.0 para Mac y Windows. Max es un producto de Cycling '74. <a href="#licencias">Licencias de Max, FluCoMa y Python</a>.</p>
@@ -815,24 +882,26 @@ if ("IntersectionObserver" in window) {
 const visor = $("visor"), capturas = todos(".ampliar");
 if (visor.showModal) {
   const img = visor.querySelector("img"), marco = visor.querySelector(".visor-img"), bReal = $("visorReal");
-  let actual = 0;
+  let actual = 0, lista = capturas;
+  const deVersiones = (a) => Boolean(a.closest("#versiones"));
   const real = (si) => { visor.classList.toggle("real", si); bReal.setAttribute("aria-pressed", si); marco.scrollTo(0, 0); };
   const mostrar = (i) => {
-    actual = (i + capturas.length) % capturas.length;
-    const a = capturas[actual], mini = a.querySelector("img");
+    actual = (i + lista.length) % lista.length;
+    const a = lista[actual], mini = a.querySelector("img"), version = a.closest("[data-version]");
     img.src = a.href;
     img.alt = mini.alt;
     img.width = mini.getAttribute("width");
     img.height = mini.getAttribute("height");
-    $("visorTx").textContent = (actual + 1) + " de " + capturas.length + ". " + a.closest("figure").querySelector("figcaption").textContent;
+    $("visorTx").textContent = (actual + 1) + " de " + lista.length + ". " + (version ? "Versión " + version.dataset.version + ". " : "") + a.closest("figure").querySelector("figcaption").textContent;
     marco.scrollTo(0, 0);
   };
-  capturas.forEach((a, i) => {
+  capturas.forEach((a) => {
     a.setAttribute("aria-haspopup", "dialog");
     a.addEventListener("click", (e) => {
       if (e.ctrlKey || e.metaKey || e.shiftKey) return;
       e.preventDefault();
-      mostrar(i);
+      lista = capturas.filter((x) => deVersiones(x) === deVersiones(a));
+      mostrar(lista.indexOf(a));
       visor.showModal();
       real(innerWidth < 760);          // en el celular, ajustada no se lee
     });
@@ -847,7 +916,7 @@ if (visor.showModal) {
     if (e.key === "ArrowLeft") mostrar(actual - 1);
     if (e.key === "ArrowRight") mostrar(actual + 1);
   });
-  visor.addEventListener("close", () => capturas[actual].focus());
+  visor.addEventListener("close", () => lista[actual].focus());
 }
 
 /* --- Demo de audio: sin JavaScript queda el reproductor del navegador --- */
