@@ -109,6 +109,8 @@ GRABACION="$INSTALADA/Programa/avances/03_improvisador_libre/grabaciones/sesion 
 mkdir -p "$(dirname "$AJUSTES")"
 echo '{"ajustes": {"prob": 55}}' > "$AJUSTES"
 printf 'RIFF' > "$GRABACION"
+echo '{"items": []}' > "$(dirname "$GRABACION")/toma_20260101_120000.json"
+echo '{"ajustes": {"prob": 66}}' > "$INSTALADA/Programa/panel/ajustes_panel_2.json"
 rm -f "$INSTALADA/resultado_instalacion.json"
 open -W -n "$APP" --args --prueba "$INSTALADA" --sin-ventana --sin-max &
 PID_OPEN=$!
@@ -123,7 +125,7 @@ if [ -f "$INSTALADA/resultado_instalacion.json" ] && \
 else
   mal "La reinstalación abierta con open falló"
 fi
-grep -q '"prob": 55' "$AJUSTES" && [ -f "$GRABACION" ] && bien "Se conservaron ajustes y grabaciones" \
+grep -q '"prob": 55' "$AJUSTES" && grep -q '"prob": 66' "$INSTALADA/Programa/panel/ajustes_panel_2.json" && [ -f "$GRABACION" ] && bien "Se conservaron ajustes y grabaciones" \
   || mal "La reinstalación perdió ajustes o grabaciones"
 fin
 
@@ -170,10 +172,10 @@ fin
 
 # ---------------------------------------------------------------------------
 grupo "8. Pruebas del motor (Node) en la copia instalada"
-( cd "$INSTALADA/Programa" && node pruebas/probar_motor.js ) > "$PRUEBA/motor.log" 2>&1
+( cd "$INSTALADA/Programa" && node pruebas/probar_motor.js && node pruebas/probar_tomas.js ) > "$PRUEBA/motor.log" 2>&1
 codigo=$?
 tail -3 "$PRUEBA/motor.log"
-[ "$codigo" = 0 ] && bien "Motor: $(grep 'pruebas correctas' "$PRUEBA/motor.log" | tail -1)" || mal "Las pruebas del motor fallaron"
+[ "$codigo" = 0 ] && bien "Motor: $(grep 'pruebas correctas' "$PRUEBA/motor.log" | tr '\n' ' ')" || mal "Las pruebas del motor fallaron"
 fin
 
 # ---------------------------------------------------------------------------
@@ -223,7 +225,7 @@ grupo "12. Desinstalar"
 "$PY_OFICIAL" -I "$INSTALADA/Programa/instalacion/asistente_mac.py" --desinstalar --prueba "$INSTALADA" --sin-ventana \
   | tee "$PRUEBA/desinstalacion.log"
 if [ ! -e "$INSTALADA/Programa" ] && [ ! -e "$INSTALADA/Aplicaciones/Improvisador musical.app" ] && \
-   [ ! -e "$FLU" ] && [ -f "$INSTALADA/Musica/Improvisador musical - grabaciones/sesion de prueba.wav" ]; then
+   [ ! -e "$FLU" ] && [ -f "$INSTALADA/Musica/Improvisador musical - grabaciones/sesion de prueba.wav" ] && [ -f "$INSTALADA/Musica/Improvisador musical - grabaciones/toma_20260101_120000.json" ]; then
   bien "Desinstalación: quitó programa, apps y FluCoMa; guardó la grabación en Música"
 else
   mal "La desinstalación dejó restos o perdió la grabación"

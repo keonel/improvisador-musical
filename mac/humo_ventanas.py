@@ -81,10 +81,10 @@ def lanzador():
 def revisar_atajos(raiz, p, hechas):
     """Cmd + tecla hace lo suyo, escribir no hace nada y ningún texto queda cortado."""
     from tkinter import font
-    esperado = {"<Command-Return>": "empezar_o_pausar", "<Command-e>": "alternar_en_vivo",
+    esperado = {"<Command-Return>": "empezar_o_pausar", "<Command-e>": "alternar_en_vivo", "<Command-t>": "nueva_toma",
                 "<Command-k>": "calibrar", "<Command-r>": "grabar", "<Command-d>": "demostracion",
                 "<Command-E>": "alternar_en_vivo", "<Escape>": "silencio"}
-    solas = ["<space>", "<Return>"] + [f"<KeyPress-{x}>" for x in "dcrvekDCRVEK"]
+    solas = ["<space>", "<Return>"] + [f"<KeyPress-{x}>" for x in "dcrvektDCRVEKT"]
     raiz.focus_force()
     bombear(raiz, 0.5)
     malos = []
@@ -99,7 +99,7 @@ def revisar_atajos(raiz, p, hechas):
     normal = raiz.geometry()
     raiz.geometry("%dx%d" % raiz.minsize())
     bombear(raiz, 0.5)
-    for b in (p.boton_empezar, p.boton_vivo, *p.acciones.values()):
+    for b in (p.boton_empezar, p.boton_vivo, p.boton_toma, *p.acciones.values()):
         ancho = font.Font(font=b.cget("font")).measure(b.cget("text"))
         print(f"  {b.cget('text')}: {ancho} de {b.winfo_width()} px")
         if ancho > b.winfo_width():
@@ -118,6 +118,7 @@ def teclas_reales(raiz, hechas):
     bien = True
     for orden, esperado in (('keystroke "d"', []), ('keystroke "cv "', []), ("key code 36", []),
                             ('keystroke "e" using command down', ["alternar_en_vivo"]),
+                            ('keystroke "t" using command down', ["nueva_toma"]),
                             ('keystroke "k" using command down', ["calibrar"]),
                             ('keystroke "r" using command down', ["grabar"]),
                             ('keystroke "d" using command down', ["demostracion"]),
@@ -151,7 +152,7 @@ def panel():
         enlace = Enlace(Path(t) / "panel_clave.txt")
         control = Controlador(enlace, Preferencias(Path(t) / "ajustes_panel.json"))
         hechas = []
-        for nombre in ("empezar_o_pausar", "alternar_en_vivo", "calibrar", "grabar", "demostracion",
+        for nombre in ("empezar_o_pausar", "alternar_en_vivo", "nueva_toma", "calibrar", "grabar", "demostracion",
                        "silencio"):                  # sin Max no harían nada: se anota cuál se pidió
             setattr(control, nombre, lambda *a, n=nombre: hechas.append(n))
         p = Panel(raiz, control, ventana_max=lambda visible: None, grabaciones=Path(t))
@@ -163,6 +164,35 @@ def panel():
         bien = teclas_reales(raiz, hechas) and bien
         p.cerrar()
     return bien
+
+
+def varios_musicos():
+    """El panel con tres músicos: pestañas, y que ningún texto quede cortado."""
+    from tkinter import font
+    import musicos
+    import tema
+    from enlace import Enlace
+    from grupo import Grupo
+    from vista import Panel
+    config = musicos.limpiar({"musicos": [{"nombre": n, "entrada": i + 1} for i, n in enumerate(("Ana", "Bruno", "Carla"))],
+                              "fugas": []})
+    with tempfile.TemporaryDirectory() as t:
+        raiz = tk.Tk()
+        tema.preparar_ventana(raiz)
+        p = Panel(raiz, Grupo(Enlace(Path(t) / "panel_clave.txt"), config, [None] * 3, carpeta_tomas=t),
+                  ventana_max=lambda visible: None, grabaciones=Path(t))
+        tema.traer_al_frente(raiz)
+        bombear(raiz, 2)
+        p.elegir_musico(1)
+        raiz.geometry("%dx%d" % raiz.minsize())
+        bombear(raiz, 1)
+        malos = [b.cget("text") for b in (*p.pestanas, p.boton_toma, p.boton_callar)
+                 if font.Font(font=b.cget("font")).measure(b.cget("text")) > b.winfo_width()]
+        print("Tres músicos:", [b.cget("text") for b in p.pestanas], "bien" if not malos else malos)
+        capturar("panel_tres.png")
+        elegido = p.c.elegido
+        p.cerrar()
+    return not malos and elegido == 1
 
 
 def main():
@@ -178,7 +208,7 @@ def main():
         return 0
     print("Tk", tk.Tcl().eval("info patchlevel"))
     ok = True
-    for nombre, prueba in (("Lanzador", lanzador), ("Panel", panel)):
+    for nombre, prueba in (("Lanzador", lanzador), ("Panel", panel), ("Varios músicos", varios_musicos)):
         print(f"--- {nombre} ---")
         try:
             ok = prueba() and ok
