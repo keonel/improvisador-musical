@@ -172,7 +172,7 @@ fin
 
 # ---------------------------------------------------------------------------
 grupo "8. Pruebas del motor (Node) en la copia instalada"
-( cd "$INSTALADA/Programa" && node pruebas/probar_motor.js && node pruebas/probar_tomas.js ) > "$PRUEBA/motor.log" 2>&1
+( cd "$INSTALADA/Programa" && node pruebas/probar_motor.js && node pruebas/probar_tomas.js && node pruebas/probar_instrumentos.js ) > "$PRUEBA/motor.log" 2>&1
 codigo=$?
 tail -3 "$PRUEBA/motor.log"
 [ "$codigo" = 0 ] && bien "Motor: $(grep 'pruebas correctas' "$PRUEBA/motor.log" | tr '\n' ' ')" || mal "Las pruebas del motor fallaron"

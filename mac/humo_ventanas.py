@@ -195,6 +195,56 @@ def varios_musicos():
     return not malos and elegido == 1
 
 
+def mis_instrumentos():
+    """Agrega un instrumento de verdad (en una carpeta temporal) y lo muestra en su ventana."""
+    from tkinter import font
+    import numpy as np
+    import soundfile as sf
+    import tema
+    from biblioteca import Biblioteca
+    from control import Controlador
+    from enlace import Enlace
+    from mis_instrumentos import MisInstrumentos
+    from vista import Panel
+    with tempfile.TemporaryDirectory() as t:
+        t = Path(t)
+        (t / "programa" / "bases").mkdir(parents=True)
+        sonidos = t / "Flauta dulce"
+        sonidos.mkdir()
+        x = np.arange(40000) / 44100
+        for k in range(12):
+            y = 0.3 * np.sin(2 * np.pi * 261.6 * 2 ** (k / 12) * x) * np.exp(-2 * x)
+            sf.write(str(sonidos / f"nota {k + 1:02}.{('wav', 'flac', 'mp3', 'ogg')[k % 4]}"), y, 44100)
+        raiz = tk.Tk()
+        tema.preparar_ventana(raiz)
+        mios = MisInstrumentos(Biblioteca(t / "programa", t / "Música ñandú"))
+        p = Panel(raiz, Controlador(Enlace(t / "panel_clave.txt"), mios=mios), ventana_max=lambda visible: None,
+                  grabaciones=t, pedir_texto=lambda *a, initialvalue="", **k: initialvalue)
+        tema.traer_al_frente(raiz)
+        bombear(raiz, 1)
+        p.abrir_mios()
+        bombear(raiz, 1)
+        capturar("mis_instrumentos_guia.png")
+        p.agregar_rutas([str(sonidos)])
+        bombear(raiz, 60, lambda: mios.trabajo is None)
+        bombear(raiz, 1)
+        capturar("mis_instrumentos.png")
+        cortados = []
+
+        def mirar(w):
+            for h in w.winfo_children():
+                if "text" in h.keys() and str(h.winfo_class()) in ("Button", "Label") and str(h.cget("wraplength")) in ("", "0"):
+                    if h.winfo_ismapped() and font.Font(font=h.cget("font")).measure(h.cget("text")) > h.winfo_width() + 2:
+                        cortados.append(h.cget("text"))
+                mirar(h)
+        mirar(p.ventana_mios)
+        lista = [(i["nombre"], i["fragmentos"]) for i in mios.lista]
+        print("Mis instrumentos:", lista, "bien" if not cortados else cortados)
+        p.cerrar()
+        mios.cerrar()
+    return lista == [("Flauta dulce", 12)] and not cortados
+
+
 def main():
     try:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace", line_buffering=True)
@@ -208,7 +258,8 @@ def main():
         return 0
     print("Tk", tk.Tcl().eval("info patchlevel"))
     ok = True
-    for nombre, prueba in (("Lanzador", lanzador), ("Panel", panel), ("Varios músicos", varios_musicos)):
+    for nombre, prueba in (("Lanzador", lanzador), ("Panel", panel), ("Varios músicos", varios_musicos),
+                           ("Mis instrumentos", mis_instrumentos)):
         print(f"--- {nombre} ---")
         try:
             ok = prueba() and ok
